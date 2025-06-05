@@ -1,11 +1,24 @@
 import pytest
-from selenium import webdriver
+import os
+from driver_factory import create_driver
+
+def pytest_addoption(parser):
+    parser.addoption("--headless", action="store_true", help="Run in headless mode")
 
 @pytest.fixture()
-def driver():
-    browser = webdriver.Chrome()
+def driver(request):
+    # CLI или автоматическое определение CI среды
+    headless_cli = request.config.getoption("--headless")
+    headless_env = os.getenv("CI", "false").lower() == "true"
+    headless = headless_cli or headless_env
+
+    browser = create_driver(headless=headless)
     browser.implicitly_wait(10)
-    browser.maximize_window()
+    try:
+        browser.maximize_window()
+    except Exception:
+        pass  # может не поддерживаться в headless
+
     yield browser
     browser.quit()
 
