@@ -14,16 +14,16 @@ cache:
 test:
   stage: test
   tags:
-     - "run test"
+    - "run test"
   script:
-    - brew update || sudo apt-get update
-    - brew install --cask google-chrome || sudo apt-get install -y google-chrome-stable || true
-    - if ! command -v chromedriver > /dev/null; then echo "chromedriver not found"; exit 1; fi
+    - brew update
+    - brew install --cask google-chrome || true
+    - if ! command -v chromedriver > /dev/null; then brew install chromedriver || true; fi
     - python3 -m venv $VIRTUAL_ENV
     - source $VIRTUAL_ENV/bin/activate
     - pip install --upgrade pip
     - pip install -r requirements.txt
-    - xvfb-run -a pytest WEB/test --junitxml=report.xml
+    - pytest WEB/test --junitxml=report.xml
   artifacts:
     when: always
     reports:
@@ -32,12 +32,4 @@ test:
       - report.xml
       - .pytest_cache/
 
-#stages:
-#  - test
-#
-#test_job:
-#  stage: test
-#  tags:
-#    - "run test"
-#  script:
-#    - echo "Hello from GitLab Runner"
+
