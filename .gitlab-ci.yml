@@ -30,6 +30,10 @@
 #      - report.xml
 #      - .pytest_cache/
 
+stages:
+  - test
+
 test_job:
+  stage: test
   script:
     - echo "Hello from GitLab Runner"
