@@ -17,7 +17,7 @@ cache:
 test:
   stage: test
   tags:
-    - run test  # имя раннера
+    - run test
   script:
     - python3 -m venv $VIRTUAL_ENV
     - source $VIRTUAL_ENV/bin/activate
