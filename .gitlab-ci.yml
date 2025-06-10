@@ -1,6 +1,6 @@
 stages:
   - test
-
+#gitlab-runner run?
 variables:
   VIRTUAL_ENV: .venv
   PATH: "/opt/homebrew/bin:/opt/homebrew/sbin:/Library/Frameworks/Python.framework/Versions/3.12/bin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:$VIRTUAL_ENV/bin:$PATH"
