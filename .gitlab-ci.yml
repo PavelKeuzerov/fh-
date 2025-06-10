@@ -1,41 +1,43 @@
-#stages:
-#  - test
-#
-#variables:
-#  VIRTUAL_ENV: .venv
-#  PATH: "/opt/homebrew/bin:/opt/homebrew/sbin:/Library/Frameworks/Python.framework/Versions/3.12/bin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:$VIRTUAL_ENV/bin:$PATH"
-#  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
-#
-#cache:
-#  paths:
-#    - .cache/pip
-#    - .venv/
-#
-#test:
-#  stage: test
-#  script:
-#    - brew update || sudo apt-get update
-#    - brew install --cask google-chrome || sudo apt-get install -y google-chrome-stable || true
-#    - if ! command -v chromedriver > /dev/null; then echo "chromedriver not found"; exit 1; fi
-#    - python3 -m venv $VIRTUAL_ENV
-#    - source $VIRTUAL_ENV/bin/activate
-#    - pip install --upgrade pip
-#    - pip install -r requirements.txt
-#    - xvfb-run -a pytest WEB/test --junitxml=report.xml
-#  artifacts:
-#    when: always
-#    reports:
-#      junit: report.xml
-#    paths:
-#      - report.xml
-#      - .pytest_cache/
-
 stages:
   - test
 
-test_job:
+variables:
+  VIRTUAL_ENV: .venv
+  PATH: "/opt/homebrew/bin:/opt/homebrew/sbin:/Library/Frameworks/Python.framework/Versions/3.12/bin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:$VIRTUAL_ENV/bin:$PATH"
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+
+cache:
+  paths:
+    - .cache/pip
+    - .venv/
+
+test:
   stage: test
   tags:
-    - "run test"
+     - "run test"
   script:
-    - echo "Hello from GitLab Runner"
+    - brew update || sudo apt-get update
+    - brew install --cask google-chrome || sudo apt-get install -y google-chrome-stable || true
+    - if ! command -v chromedriver > /dev/null; then echo "chromedriver not found"; exit 1; fi
+    - python3 -m venv $VIRTUAL_ENV
+    - source $VIRTUAL_ENV/bin/activate
+    - pip install --upgrade pip
+    - pip install -r requirements.txt
+    - xvfb-run -a pytest WEB/test --junitxml=report.xml
+  artifacts:
+    when: always
+    reports:
+      junit: report.xml
+    paths:
+      - report.xml
+      - .pytest_cache/
+
+#stages:
+#  - test
+#
+#test_job:
+#  stage: test
+#  tags:
+#    - "run test"
+#  script:
+#    - echo "Hello from GitLab Runner"
