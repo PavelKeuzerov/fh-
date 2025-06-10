@@ -10,7 +10,7 @@ class Question1:
         self.browser = driver
 
     def open_q1(self):
-        self.browser.get('https://fh.co/new/funnels/pr27nfhph/question/1/')
+        self.browser.get('https://stage.kube.fh.co/new/funnels/pr27nfhph/question/1/')
 
     def click_first_option(self):
         q1 = self.browser.find_element(By.XPATH, '//label[@data-test-slug="want_now_lose"]')

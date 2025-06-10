@@ -1,4 +1,3 @@
-from selenium.common import TimeoutException
 
 from WEB.funnels.pr27nfhph.question_gender import QuestionGender
 from WEB.funnels.pr27nfhph.question1 import Question1
@@ -11,9 +10,8 @@ from WEB.funnels.pr27nfhph.question_interstitial1 import QuestionInterstitial1
 from WEB.funnels.pr27nfhph.question_interstitial2 import QuestionInterstitial2
 
 
-def test_fill_questionnaire(driver, clear_browser):
+def test_fill_questionnaire(driver):
     Question1(driver).answer_first_option()
-    clear_browser()
     QuestionGender(driver).answer_male()
     QuestionDateBirth(driver).input_dp()
     QuestionDateBirth(driver).next_button_click()

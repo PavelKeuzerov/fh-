@@ -13,7 +13,7 @@ class QuestionInterstitial2(BasePage):
         self.wait = WebDriverWait(driver, 20)
 
     def open_interstitial2(self):
-        self.driver .get('https://fh.co/new/funnels/pr27nfhph/interstitial_2/')
+        self.driver .get('https://stage.kube.fh.co/new/funnels/pr27nfhph/interstitial_2/')
         self.dismiss_alert_if_present()
 
     def next_button_click(self):

@@ -10,7 +10,7 @@ class QuestionHeightWeight:
         self.browser = driver
 
     def open_hw(self):
-        self.browser.get('https://fh.co/new/funnels/pr27nfhph/trial_step/?r=wh')
+        self.browser.get('https://stage.kube.fh.co/new/funnels/pr27nfhph/trial_step/?r=wh')
 
     def input_height(self):
         height = self.browser.find_element(By.XPATH, "//div[contains(@class, 'input-field__text-row')]//input[@type='number']")

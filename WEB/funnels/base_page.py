@@ -13,6 +13,6 @@ class BasePage:
             WebDriverWait(self.driver, 3).until(EC.alert_is_present())
             alert = self.driver.switch_to.alert
             print("Alert found with text:", alert.text)
-            alert.accept()
+            alert.dismiss()
         except TimeoutException:
             pass

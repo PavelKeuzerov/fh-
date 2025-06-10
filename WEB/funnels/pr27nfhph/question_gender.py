@@ -9,7 +9,7 @@ class QuestionGender:
         self.browser = driver
 
     def open_q2_gd(self):
-        self.browser.get('https://fh.co/new/funnels/pr27nfhph/trial_step/?r=gd')
+        self.browser.get('https://stage.kube.fh.co/new/funnels/pr27nfhph/trial_step/?r=gd')
 
     def click_gd_male(self):
         gd_male = self.browser.find_element(By.XPATH, '//label[@for="male"]')
