@@ -1,10 +1,9 @@
-
 stages:
   - test
 
 variables:
   VIRTUAL_ENV: .venv
-  PATH: "$VIRTUAL_ENV/bin:$PATH"
+  PATH: "/opt/homebrew/bin:/opt/homebrew/sbin:/Library/Frameworks/Python.framework/Versions/3.12/bin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:$VIRTUAL_ENV/bin:$PATH"
   PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
 
 cache:
@@ -14,12 +13,10 @@ cache:
 
 test:
   stage: test
-  tags:
-    - run test
   script:
-    - echo "PATH=$PATH"
-    - which mkdir || echo "mkdir not found"
-    - mkdir test_dir || echo "Failed to create dir"
+    - brew update || sudo apt-get update
+    - brew install --cask google-chrome || sudo apt-get install -y google-chrome-stable || true
+    - if ! command -v chromedriver > /dev/null; then echo "chromedriver not found"; exit 1; fi
     - python3 -m venv $VIRTUAL_ENV
     - source $VIRTUAL_ENV/bin/activate
     - pip install --upgrade pip
