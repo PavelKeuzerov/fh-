@@ -13,15 +13,15 @@ class QuestionInterstitial0(BasePage):
         self.wait = WebDriverWait(driver, 20)
 
     def open_interstitial0(self):
-        self.driver .get('https://fh.co/new/funnels/pr27nfhph/interstitial_0/')
+        self.driver .get('https://stage.kube.fh.co/new/funnels/pr27nfhph/interstitial_0/')
         self.dismiss_alert_if_present()
 
     def next_button_click(self):
         self.dismiss_alert_if_present()
 
         next_btn = self.wait.until(EC.element_to_be_clickable((
-            By.XPATH, "//button[@data-test='submit' and normalize-space()='Next']"
-        )))
+            # By.XPATH, "//button[@data-test='submit' and normalize-space()='Next']")))
+            By.CSS_SELECTOR, "button[data-test='submit']")))
         next_btn.click()
         self.dismiss_alert_if_present()
 

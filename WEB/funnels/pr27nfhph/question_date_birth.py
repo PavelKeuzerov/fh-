@@ -10,7 +10,7 @@ class QuestionDateBirth:
         self.browser = driver
 
     def open_q3_db(self):
-        self.browser.get('https://fh.co/new/funnels/pr27nfhph/trial_step/?r=bd')
+        self.browser.get('https://stage.kube.fh.co/new/funnels/pr27nfhph/trial_step/?r=bd')
 
     def input_dp(self):
         date_birth = self.browser.find_element(By.XPATH, "//label[@for='dob']/following-sibling::input")

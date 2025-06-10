@@ -11,7 +11,7 @@ class QuestionPerfectWeight:
         self.browser = driver
 
     def open_pw(self):
-        self.browser.get('https://fh.co/new/funnels/pr27nfhph/trial_step/?r=gl')
+        self.browser.get('https://stage.kube.fh.co/new/funnels/pr27nfhph/trial_step/?r=gl')
 
     def input_perfect_weight(self, value="77"):
         locator = (

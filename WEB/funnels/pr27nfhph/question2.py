@@ -11,7 +11,7 @@ class Question2:
         self.wait = WebDriverWait(driver, 10)
 
     def open_q2(self):
-        self.browser.get('https://fh.co/new/funnels/pr27nfhph/question/2/')
+        self.browser.get('https://stage.kube.fh.co/new/funnels/pr27nfhph/question/2/')
 
     def click_pear_shape(self):
         self.wait.until(EC.presence_of_element_located((
