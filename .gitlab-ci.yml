@@ -35,5 +35,7 @@ stages:
 
 test_job:
   stage: test
+  tags:
+    - "run test"
   script:
     - echo "Hello from GitLab Runner"
