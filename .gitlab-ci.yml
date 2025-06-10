@@ -13,24 +13,12 @@ cache:
 
 test:
   stage: test
-  image: python:3.12
-  before_script:
-    - apt-get update
-    - apt-get install -y wget curl gnupg unzip xvfb
-    - wget -q -O - https://dl.google.com/linux/linux_signing_key.pub | apt-key add -
-    - echo "deb [arch=amd64] http://dl.google.com/linux/chrome/deb/ stable main" > /etc/apt/sources.list.d/google-chrome.list
-    - apt-get update
-    - apt-get install -y google-chrome-stable
-    - CHROME_VERSION=$(google-chrome --version | grep -oP '\d+\.\d+\.\d+')
-    - wget -q "https://edgedl.me.gvt1.com/edgedl/chrome/chrome-for-testing/$CHROME_VERSION/linux64/chromedriver-linux64.zip" -O chromedriver.zip || true
-    - unzip chromedriver.zip || true
-    - mv chromedriver-linux64/chromedriver /usr/local/bin/chromedriver || true
-    - chmod +x /usr/local/bin/chromedriver || true
-    - python -m venv $VIRTUAL_ENV
+  script:
+    - python3 -m venv $VIRTUAL_ENV
+    - source $VIRTUAL_ENV/bin/activate
     - pip install --upgrade pip
     - pip install -r requirements.txt
-  script:
-    - xvfb-run -a pytest WEB/test --junitxml=report.xml
+    - pytest WEB/test --junitxml=report.xml
   artifacts:
     when: always
     reports:
