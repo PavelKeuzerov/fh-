@@ -18,12 +18,11 @@ test:
   script:
     - brew update
     - brew install --cask google-chrome || true
-    - if ! command -v chromedriver > /dev/null; then brew install chromedriver || true; fi
     - python3 -m venv $VIRTUAL_ENV
     - source $VIRTUAL_ENV/bin/activate
     - pip install --upgrade pip
     - pip install -r requirements.txt
-    - pytest WEB/test --junitxml=report.xml
+    - pytest WEB/test --headless --junitxml=report.xml
   artifacts:
     when: always
     reports:

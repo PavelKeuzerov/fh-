@@ -1,6 +1,6 @@
 import selenium.webdriver.support.expected_conditions as EC
 
-from selenium.common import TimeoutException
+from selenium.common import TimeoutException, ElementClickInterceptedException
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.wait import WebDriverWait
 from WEB.conftest import driver
@@ -21,4 +21,10 @@ class QuestionInterstitial2(BasePage):
 
         next_btn = self.wait.until(EC.element_to_be_clickable((
             By.XPATH, '//button[@data-test="submit" and normalize-space(text())="Next"]')))
-        next_btn.click()
+
+        self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", next_btn)
+
+        try:
+            next_btn.click()
+        except ElementClickInterceptedException:
+            self.driver.execute_script("arguments[0].click();", next_btn)

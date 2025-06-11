@@ -13,7 +13,11 @@ class QuestionHeightWeight:
         self.browser.get('https://stage.kube.fh.co/new/funnels/pr27nfhph/trial_step/?r=wh')
 
     def input_height(self):
-        height = self.browser.find_element(By.XPATH, "//div[contains(@class, 'input-field__text-row')]//input[@type='number']")
+        height = self.wait.until(
+            EC.presence_of_element_located(
+                (By.XPATH, "//div[contains(@class, 'input-field__text-row')]//input[@type='number']")
+            )
+        )
         height.clear()
         height.send_keys("177")
 
