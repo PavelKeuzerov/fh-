@@ -13,9 +13,13 @@ class QuestionDateBirth:
         self.browser.get('https://stage.kube.fh.co/new/funnels/pr27nfhph/trial_step/?r=bd')
 
     def input_dp(self):
-        date_birth = self.browser.find_element(By.XPATH, "//label[@for='dob']/following-sibling::input")
-        date_birth.clear()
-        date_birth.send_keys("11-11-1987")
+        print("⏳ Жду поле ввода даты рождения...")
+        wait = WebDriverWait(self.browser, 10)
+        input_el = wait.until(EC.visibility_of_element_located((By.ID, "dob")))
+        print("✅ Поле найдено!")
+
+        input_el.clear()
+        input_el.send_keys("11-11-1987")
 
     def next_button_click(self):
         button_next = self.browser.find_element(By.XPATH, '//button[@data-test="submit"]')

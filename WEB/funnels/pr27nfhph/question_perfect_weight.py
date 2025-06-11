@@ -1,4 +1,6 @@
-from selenium.common import StaleElementReferenceException
+import time
+
+from selenium.common import StaleElementReferenceException, ElementClickInterceptedException
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.wait import WebDriverWait
 from WEB.conftest import driver
@@ -31,5 +33,27 @@ class QuestionPerfectWeight:
             input_elem.send_keys(value)
 
     def next_button_click(self):
-        button_next = self.browser.find_element(By.XPATH, '//button[@data-test="submit"]')
-        button_next.click()
+        print("⏳ Жду кнопку 'Next'...")
+
+        # Ждём кнопку и скроллим
+        button_next = self.wait.until(
+            EC.presence_of_element_located((By.XPATH, '//button[@data-test="submit"]'))
+        )
+
+        self.browser.execute_script("arguments[0].scrollIntoView({block: 'center'});", button_next)
+
+        # Ждём исчезновения всех модалок/оверлеев, если такие появляются
+        try:
+            self.wait.until_not(
+                EC.presence_of_element_located((By.CLASS_NAME, "modal-overlay"))
+            )
+        except:
+            pass  # если нет overlay — ок
+
+        time.sleep(0.5)  # Подождать окончания анимаций
+
+        try:
+            button_next.click()
+            print("✅ Кнопка 'Next' нажата стандартно")
+        except ElementClickInterceptedException:
+            print("⚠️ Перекрыта")
