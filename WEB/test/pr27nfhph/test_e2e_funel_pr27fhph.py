@@ -18,7 +18,6 @@ def test_fill_questionnaire(driver):
     QuestionInterstitial0(driver).next_button_click()
     Question2(driver).click_pear_shape()
     QuestionHeightWeight(driver).input_height_and_weight()
-    # QuestionHeightWeight(driver).input_weight()
     QuestionHeightWeight(driver).next_button_click()
     QuestionPerfectWeight(driver).input_perfect_weight()
     QuestionPerfectWeight(driver).next_button_click()
