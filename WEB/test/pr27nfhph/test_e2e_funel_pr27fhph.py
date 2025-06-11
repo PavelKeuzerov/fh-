@@ -8,6 +8,9 @@ from WEB.funnels.pr27nfhph.question_heigh_weight import QuestionHeightWeight
 from WEB.funnels.pr27nfhph.question_perfect_weight  import QuestionPerfectWeight
 from WEB.funnels.pr27nfhph.question_interstitial1 import QuestionInterstitial1
 from WEB.funnels.pr27nfhph.question_interstitial2 import QuestionInterstitial2
+from WEB.funnels.pr27nfhph.question3 import Question3
+from WEB.funnels.pr27nfhph.question4 import Question4
+from WEB.funnels.pr27nfhph.question5 import Question5
 
 
 def test_fill_questionnaire(driver):
@@ -23,6 +26,9 @@ def test_fill_questionnaire(driver):
     QuestionPerfectWeight(driver).next_button_click()
     QuestionInterstitial1(driver).next_button_click()
     QuestionInterstitial2(driver).next_button_click()
+    Question3(driver).click_first_no()
+    Question4(driver).click_option_no()
+    Question5(driver).click_allergies_no()
 
 
 

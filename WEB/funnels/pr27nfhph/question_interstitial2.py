@@ -1,3 +1,5 @@
+import time
+
 import selenium.webdriver.support.expected_conditions as EC
 
 from selenium.common import TimeoutException, ElementClickInterceptedException
@@ -28,3 +30,4 @@ class QuestionInterstitial2(BasePage):
             next_btn.click()
         except ElementClickInterceptedException:
             self.driver.execute_script("arguments[0].click();", next_btn)
+
