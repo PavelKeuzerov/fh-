@@ -54,22 +54,20 @@ class QuestionHeightWeight:
     def next_button_click(self):
         print("⏳ Жду кнопку 'Next'...")
 
-        # Ждём кнопку и скроллим
         button_next = self.wait.until(
             EC.presence_of_element_located((By.XPATH, '//button[@data-test="submit"]'))
         )
 
         self.browser.execute_script("arguments[0].scrollIntoView({block: 'center'});", button_next)
 
-        # Ждём исчезновения всех модалок/оверлеев, если такие появляются
         try:
             self.wait.until_not(
                 EC.presence_of_element_located((By.CLASS_NAME, "modal-overlay"))
             )
         except:
-            pass  # если нет overlay — ок
+            pass
 
-        time.sleep(0.5)  # Подождать окончания анимаций
+        time.sleep(0.5)
 
         try:
             button_next.click()
