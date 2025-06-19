@@ -5,11 +5,6 @@ def test_input_height_and_weigh(driver):
     question_hw.open_hw()
     question_hw.input_height_and_weight()
 
-# def test_input_weight(driver):
-#     question_hw = QuestionHeightWeight(driver)
-#     question_hw.open_hw()
-#     question_hw.input_weight()
-
 def test_input_next(driver):
     question_hw = QuestionHeightWeight(driver)
     question_hw.open_hw()

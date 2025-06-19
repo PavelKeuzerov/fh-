@@ -2,6 +2,7 @@ import time
 
 from selenium.common.exceptions import NoAlertPresentException, TimeoutException, ElementClickInterceptedException, \
     StaleElementReferenceException, WebDriverException, NoSuchElementException
+from selenium.webdriver.common.by import By
 from selenium.webdriver.support.wait import WebDriverWait
 import selenium.webdriver.support.expected_conditions as EC
 
@@ -67,3 +68,8 @@ class BasePage:
             with open("debug_safe_click.html", "w", encoding="utf-8") as f:
                 f.write(self.driver.page_source)
             raise Exception(f"❌ Failed to click element {locator}")
+
+    def wait_content_ready(self):
+        self.wait.until(
+            EC.visibility_of_element_located((By.CSS_SELECTOR, 'h3, .label-selected'))
+        )
