@@ -1,4 +1,3 @@
-
 from WEB.funnels.pr27nfhph.question_gender import QuestionGender
 from WEB.funnels.pr27nfhph.question1 import Question1
 from WEB.funnels.pr27nfhph.question_date_birth import QuestionDateBirth
@@ -11,7 +10,11 @@ from WEB.funnels.pr27nfhph.question_interstitial2 import QuestionInterstitial2
 from WEB.funnels.pr27nfhph.question3 import Question3
 from WEB.funnels.pr27nfhph.question4 import Question4
 from WEB.funnels.pr27nfhph.question5 import Question5
-
+from WEB.funnels.pr27nfhph.question6 import Question6
+from WEB.funnels.pr27nfhph.question7 import Question7
+from WEB.funnels.pr27nfhph.question8 import Question8
+from WEB.funnels.pr27nfhph.question9 import Question9
+from WEB.funnels.pr27nfhph.question_10 import Question10
 
 def test_fill_questionnaire(driver):
     Question1(driver).answer_first_option()
@@ -29,6 +32,13 @@ def test_fill_questionnaire(driver):
     Question3(driver).click_first_no()
     Question4(driver).click_option_no()
     Question5(driver).click_allergies_no()
+    Question6(driver).click_know_never()
+    QuestionInterstitial2(driver).next_button_click()
+    QuestionInterstitial2(driver).next_button_click()
+    Question7(driver).click_comfortable()
+    Question8(driver).click_muscle_maintain()
+    Question9(driver).click_side_effects_not_concerned()
+    Question10(driver).click_nausea_no()
 
 
 
