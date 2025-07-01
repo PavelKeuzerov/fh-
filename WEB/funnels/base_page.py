@@ -29,7 +29,7 @@ class BasePage:
             element = self.wait.until(EC.element_to_be_clickable(locator))
 
             self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", element)
-            time.sleep(0.2)  # Небольшая задержка на рендер
+            time.sleep(0.2)
 
             print("🖱 Пытаемся кликнуть обычным способом...")
             element.click()
@@ -45,7 +45,6 @@ class BasePage:
                     self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", element)
                     time.sleep(0.2)
 
-                    # Инициируем mouse-клик через JS
                     self.driver.execute_script("""
                         const elem = arguments[0];
                         const event = new MouseEvent('click', {
@@ -62,7 +61,6 @@ class BasePage:
                     print(f"❌ JS-клик не удался (попытка {attempt + 1}/{retries}): {type(js_err).__name__}")
                     time.sleep(0.5)
 
-            # После неудачных попыток — сохраняем отладку
             print(f"❌ Не удалось кликнуть даже через JS: {locator}. Сохраняю отладочную информацию...")
             self.driver.save_screenshot("debug_safe_click.png")
             with open("debug_safe_click.html", "w", encoding="utf-8") as f:

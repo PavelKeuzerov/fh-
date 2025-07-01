@@ -14,7 +14,11 @@ from WEB.funnels.pr27nfhph.question6 import Question6
 from WEB.funnels.pr27nfhph.question7 import Question7
 from WEB.funnels.pr27nfhph.question8 import Question8
 from WEB.funnels.pr27nfhph.question9 import Question9
-from WEB.funnels.pr27nfhph.question_10 import Question10
+from WEB.funnels.pr27nfhph.question10 import Question10
+from WEB.funnels.pr27nfhph.question11 import Question11
+from WEB.funnels.pr27nfhph.question12 import Question12
+from WEB.funnels.pr27nfhph.question13 import Question13
+from WEB.funnels.pr27nfhph.question_interstitial5 import QuestionInterstitial5
 
 def test_fill_questionnaire(driver):
     Question1(driver).answer_first_option()
@@ -39,6 +43,10 @@ def test_fill_questionnaire(driver):
     Question8(driver).click_muscle_maintain()
     Question9(driver).click_side_effects_not_concerned()
     Question10(driver).click_nausea_no()
-
+    Question11(driver).click_improve_overall_health()
+    Question11(driver).next_button_click()
+    Question12(driver).click_diabetes_type_2_no()
+    Question13(driver).click_comorbidity_none()
+    QuestionInterstitial5(driver).next_button_click()
 
 
