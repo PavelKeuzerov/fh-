@@ -1,4 +1,4 @@
-from WEB.funnels.pr27nfhph.question_10 import Question10
+from WEB.funnels.pr27nfhph.question10 import Question10
 
 def test_nausea_not_sure(driver):
     question10 = Question10(driver)
