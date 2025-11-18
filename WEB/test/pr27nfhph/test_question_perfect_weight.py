@@ -1,12 +1,15 @@
+import pytest
 from WEB.funnels.pr27nfhph.question_perfect_weight import QuestionPerfectWeight
 
-def test_input_perfect_weight(driver):
-    question_pw = QuestionPerfectWeight(driver)
-    question_pw.open_pw()
+@pytest.fixture
+def question_pw(page):
+    pw = QuestionPerfectWeight(page)
+    pw.open()
+    return pw
+
+def test_input_perfect_weight(question_pw):
     question_pw.input_perfect_weight()
 
-def test_input_next(driver):
-    question_pw = QuestionPerfectWeight(driver)
-    question_pw.open_pw()
+def test_input_perfect_weight_and_click_next(question_pw):
     question_pw.input_perfect_weight()
     question_pw.next_button_click()

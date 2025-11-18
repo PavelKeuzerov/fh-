@@ -1,16 +1,18 @@
+import pytest
 from WEB.funnels.pr27nfhph.question_date_birth import QuestionDateBirth
 
-def test_input_db(driver):
-    question_db = QuestionDateBirth(driver)
+@pytest.fixture
+def q_db(page):
+    question_db = QuestionDateBirth(page)
     question_db.open_q3_db()
-    question_db.input_dp()
+    return question_db
 
-def test_click_button_next(driver):
-    question_db = QuestionDateBirth(driver)
-    question_db.open_q3_db()
-    question_db.next_button_click()
+def test_input_db(q_db):
+    q_db.input_dp()
 
-def test_check_tearDown(driver):
-    question_db = QuestionDateBirth(driver)
-    question_db.open_q3_db()
-    question_db.check_tearDown()
+def test_click_button_next(q_db):
+    q_db.input_dp()
+    q_db.next_button_click()
+
+def test_check_tearDown(q_db):
+    q_db.check_tearDown()

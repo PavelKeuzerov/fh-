@@ -1,73 +1,63 @@
 import time
-
-from selenium.common.exceptions import NoAlertPresentException, TimeoutException, ElementClickInterceptedException, \
-    StaleElementReferenceException, WebDriverException, NoSuchElementException
-from selenium.webdriver.common.by import By
-from selenium.webdriver.support.wait import WebDriverWait
-import selenium.webdriver.support.expected_conditions as EC
+from playwright.sync_api import Page, TimeoutError
+from playwright.async_api import Page
 
 
 class BasePage:
-    def __init__(self, driver):
-        self.driver = driver
-        self.wait = WebDriverWait(driver, 15)
+    def __init__(self, page: Page):
+        self.page = page
 
     def dismiss_alert_if_present(self):
+        def on_dialog(dialog):
+            dialog.dismiss()
+        self.page.once("dialog", on_dialog)
+        self.page.wait_for_timeout(1000)
+
+    def safe_wait_for_selector(self, selector: str, timeout: int = 5000):
+        print(f"⏳ Жду элемент: {selector}")
         try:
-            WebDriverWait(self.driver, 3).until(EC.alert_is_present())
-            alert = self.driver.switch_to.alert
-            print(f"⚠️ Обнаружено всплывающее окно: {alert.text}")
-            alert.dismiss()
-        except TimeoutException:
-            pass
-        except NoAlertPresentException:
-            pass
+            self.page.wait_for_selector(selector, timeout=timeout)
+            print(f"✅ Найден: {selector}")
+        except Exception as e:
+            self.page.screenshot(path="error_waiting_for_selector.png", full_page=True)
+            html = self.page.content()
+            with open("error_page.html", "w") as f:
+                f.write(html)
+            raise AssertionError(f"❌ Элемент не найден по селектору '{selector}' за {timeout} мс: {e}")
 
-    def safe_click(self, locator, retries: int = 2):
+    def safe_click(self, selector: str):
+        """Безопасный клик с ожиданием видимости."""
         try:
-            print(f"⏳ Жду, пока элемент станет кликабельным: {locator}")
-            element = self.wait.until(EC.element_to_be_clickable(locator))
+            self.page.wait_for_selector(selector, state="visible", timeout=2000)
+            self.page.click(selector)
+        except Exception as e:
+            print(f"⚠️ Не удалось кликнуть по {selector}: {e}")
 
-            self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", element)
-            time.sleep(0.2)
+    def wait_content_ready(self, selector="h3", timeout=10000):
+        self.page.wait_for_selector(selector, timeout=timeout)
 
-            print("🖱 Пытаемся кликнуть обычным способом...")
-            element.click()
-            print("✅ Клик выполнен")
-            return
-
-        except (TimeoutException, ElementClickInterceptedException, StaleElementReferenceException) as e:
-            print(f"⚠️ Проблема с обычным кликом ({type(e).__name__}), пробую через JS: {locator}")
-
-            for attempt in range(retries):
-                try:
-                    element = self.driver.find_element(*locator)
-                    self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", element)
-                    time.sleep(0.2)
-
-                    self.driver.execute_script("""
-                        const elem = arguments[0];
-                        const event = new MouseEvent('click', {
-                            view: window,
-                            bubbles: true,
-                            cancelable: true
-                        });
-                        elem.dispatchEvent(event);
-                    """, element)
-                    print("✅ Клик через JS успешен")
+    def select_option_safe(self, selector: str, timeout: int = 10):
+        end_time = time.time() + timeout
+        locator = self.page.locator(selector)
+        while time.time() < end_time:
+            try:
+                locator.scroll_into_view_if_needed()
+                locator.click(force=True)
+                is_checked = self.page.evaluate(
+                    f'document.querySelector("{selector} input, {selector}").checked'
+                )
+                if is_checked:
+                    print(f"✅ Выбран вариант: {selector}")
                     return
+            except Exception:
+                pass
+            time.sleep(0.2)
+        raise TimeoutError(f"Не удалось выбрать вариант {selector} за {timeout}s")
 
-                except (NoSuchElementException, StaleElementReferenceException) as js_err:
-                    print(f"❌ JS-клик не удался (попытка {attempt + 1}/{retries}): {type(js_err).__name__}")
-                    time.sleep(0.5)
-
-            print(f"❌ Не удалось кликнуть даже через JS: {locator}. Сохраняю отладочную информацию...")
-            self.driver.save_screenshot("debug_safe_click.png")
-            with open("debug_safe_click.html", "w", encoding="utf-8") as f:
-                f.write(self.driver.page_source)
-            raise Exception(f"❌ Failed to click element {locator}")
-
-    def wait_content_ready(self):
-        self.wait.until(
-            EC.visibility_of_element_located((By.CSS_SELECTOR, 'h3, .label-selected'))
-        )
+    def wait_for_url_part(self, part: str, timeout: int = 3000):
+        """Ожидание, пока URL содержит нужную часть."""
+        try:
+            self.page.wait_for_url(f"**/{part}", timeout=timeout)
+            print(f"✅ Перешли на страницу {part}")
+        except Exception as e:
+            print(f"❌ Ошибка при ожидании URL {part}: {e}")

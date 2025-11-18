@@ -1,0 +1,8 @@
+"DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
+"","16879","E2E: Answer Q1, Gender, and Date of Birth","WEB.test.pr27nfhph","Tue Jul 01 18:29:34 MSK 2025","passed","Tue Jul 01 18:29:51 MSK 2025","","test_e2e_funel_pr27fhph","",""
+"","10029","test_question_number","WEB.test.pr27nfhph","Tue Jul 01 13:38:35 MSK 2025","passed","Tue Jul 01 13:38:45 MSK 2025","","test_question_1","",""
+"","6492","test_second_option","WEB.test.pr27nfhph","Tue Jul 01 13:38:07 MSK 2025","passed","Tue Jul 01 13:38:13 MSK 2025","","test_question_1","",""
+"","6723","test_header_text","WEB.test.pr27nfhph","Tue Jul 01 13:38:28 MSK 2025","passed","Tue Jul 01 13:38:35 MSK 2025","","test_question_1","",""
+"","7700","test_answer_option_count","WEB.test.pr27nfhph","Tue Jul 01 13:38:20 MSK 2025","passed","Tue Jul 01 13:38:28 MSK 2025","","test_question_1","",""
+"","6010","test_third_option","WEB.test.pr27nfhph","Tue Jul 01 13:38:14 MSK 2025","passed","Tue Jul 01 13:38:20 MSK 2025","","test_question_1","",""
+"","6349","test_first_option","WEB.test.pr27nfhph","Tue Jul 01 13:38:00 MSK 2025","passed","Tue Jul 01 13:38:07 MSK 2025","","test_question_1","",""

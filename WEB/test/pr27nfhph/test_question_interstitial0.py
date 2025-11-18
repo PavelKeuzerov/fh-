@@ -1,7 +1,11 @@
-from WEB.funnels.pr27nfhph.question_date_birth import QuestionDateBirth
+import pytest
 from WEB.funnels.pr27nfhph.question_interstitial0 import QuestionInterstitial0
 
-def test_input_button_click(driver):
-    question_inter0 = QuestionInterstitial0(driver)
-    question_inter0.open_interstitial0()
+@pytest.fixture
+def question_inter0(page):
+    inter = QuestionInterstitial0(page)
+    inter.open_interstitial0()
+    return inter
+
+def test_next_button_click(question_inter0):
     question_inter0.next_button_click()
