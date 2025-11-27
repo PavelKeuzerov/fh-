@@ -8,9 +8,6 @@ class Q7_state(BasePage):
         super().__init__(page)
 
     def choose_state(self, state_value: str = "CA"):
-        """
-        Выбирает штат по его value (например, 'CA' для California)
-        """
         self.safe_wait_for_selector(self.STATE_SELECT)
         select_elem = self.page.locator(self.STATE_SELECT)
         select_elem.select_option(state_value)

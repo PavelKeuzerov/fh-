@@ -2,7 +2,7 @@ from playwright.sync_api import Page
 from WEB.funnels.base_page import BasePage
 
 
-class Q13_improve:
+class Q13_improve(BasePage):
     SLEEP = "sleep"
     OVERALL_HEALTH = "overall_health"
     ENERGY = "energy_levels"
@@ -12,19 +12,40 @@ class Q13_improve:
     CELL_GROWTH = "cell_growth_and_repair"
     ALL = "all_of_the_above"
 
+    ALL_CHOICES = [
+        SLEEP,
+        OVERALL_HEALTH,
+        ENERGY,
+        MOOD,
+        SKIN_HAIR_NAIL,
+        NERVE,
+        CELL_GROWTH,
+        ALL,
+    ]
+
     def __init__(self, page: Page):
-        self.page = page
+        super().__init__(page)
 
-    def select_improvements(self, choices: list[str]):
-        """Выбирает один или несколько скрытых чекбоксов через label"""
+    def select_improvements(self, choices: list[str] | str):
+        """Выбирает чекбоксы улучшений.
+        Можно передать список значений или строку 'all' для выбора всех вариантов.
+        """
+        if choices == "all":
+            choices = self.ALL_CHOICES
+        elif isinstance(choices, str):
+            choices = [choices]
+
+        selected_labels = []
         for choice in choices:
-            label = self.page.locator(f'label[for="{choice}"]')
-            label.wait_for(state="visible", timeout=5000)
-
-            # Клик по label, чтобы JS сработал
+            selector = f'label[for="{choice}"]'
+            self.safe_wait_for_selector(selector, timeout=5000)
+            label = self.page.locator(selector)
             label.click()
 
-            # Проверяем, что label реально выбран (aria-checked="true")
-            assert label.get_attribute("aria-checked") == "true", f"{choice} не выбран"
+            # Проверка, что чекбокс выбран
+            input_elem = label.locator("input")
+            assert input_elem.get_attribute("checked") is not None or label.get_attribute(
+                "aria-checked") == "true", f"{choice} не выбран"
+            selected_labels.append(choice)
 
-        print(f"✅ Выбраны улучшения: {', '.join(choices)}")
+        print(f"✅ Выбраны улучшения: {', '.join(selected_labels)}")

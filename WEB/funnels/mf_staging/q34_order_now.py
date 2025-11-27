@@ -3,7 +3,8 @@ from playwright.sync_api import expect
 from WEB.funnels.base_page import BasePage
 
 class Q34_OrderNow(BasePage):
-    BUTTON_SELECTOR = "button[data-testid='FHButton']:has-text('order now')"
+    # BUTTON_SELECTOR = "button[data-testid='FHButton']:has-text('order now')"
+    BUTTON_SELECTOR = "button[data-testid='FHButton'] >> text=/continue to checkout/i"
 
     def __init__(self, page: Page):
         super().__init__(page)
@@ -11,7 +12,6 @@ class Q34_OrderNow(BasePage):
     def wait_for_page(self):
         print("⏳ Жду появления страницы Order Now...")
         self.page.wait_for_url("**/results/**", timeout=30000)
-        # Не ждём networkidle, ленивые элементы подгружаются позже
         return self
 
     def click_order_now(self):

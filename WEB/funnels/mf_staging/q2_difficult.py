@@ -5,15 +5,12 @@ from WEB.funnels.locators import Common
 
 class Q2_difficult(BasePage):
 
-    # Селектор для варианта второго вопроса
     CHOICE_HUNGER_CRAVINGS = 'label[for="Dealing with hunger/cravings"]'
 
     def __init__(self, page: Page):
         super().__init__(page)
 
-    # Ждём появления второго вопроса
     def open_q2(self):
-        # Ждём, пока появится нужный вариант
         self.safe_wait_for_selector(self.CHOICE_HUNGER_CRAVINGS, timeout=10000)
         print("🌐 Открыт Q2: Dealing with hunger/cravings")
 

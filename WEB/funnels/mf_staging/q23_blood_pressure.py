@@ -1,7 +1,6 @@
 from WEB.funnels.base_page import BasePage
 
 class Q23_BloodPressure(BasePage):
-    # Словарь с вариантами для удобного выбора
     OPTIONS = {
         "unsure": "label[for='choice-0']",
         "normal": "label[for='choice-1']",
@@ -21,6 +20,6 @@ class Q23_BloodPressure(BasePage):
         if not selector:
             raise ValueError(f"Неизвестный вариант для Q23: {option}")
         self.safe_click(selector)
-        return self  # для чейнинга
+        return self
 
 

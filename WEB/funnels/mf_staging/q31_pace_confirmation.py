@@ -19,7 +19,7 @@ class Q31_PaceConfirmation(BasePage):
         selector = self.CHOICES.get(key)
         if selector:
             print(f"🔹 Выбираем вариант Pace Confirmation: {option}")
-            self.safe_click(selector)  # безопасный клик через label
+            self.safe_click(selector)
         else:
             print(f"⚠️ Неизвестный вариант для Pace Confirmation: {option}")
         return self

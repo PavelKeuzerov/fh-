@@ -10,16 +10,13 @@ class Q36_Payment:
         self.pay_button_selector = "button[data-testid='FHButton']"
 
     def wait_for_gr4vy_fields(self, timeout=60000):
-        """Ждём появления всех Gr4vy полей и возвращаем их локаторы"""
         start_time = time.time()
         while True:
             try:
-                # Берём первый input в каждом iframe
                 card_input = self.page.frame_locator(f"iframe#{self.card_iframe_id}").locator("input").first
                 expiry_input = self.page.frame_locator(f"iframe#{self.expiry_iframe_id}").locator("input").first
                 cvc_input = self.page.frame_locator(f"iframe#{self.cvc_iframe_id}").locator("input").first
 
-                # Ждём видимости каждого поля
                 card_input.wait_for(state="visible", timeout=5000)
                 expiry_input.wait_for(state="visible", timeout=5000)
                 cvc_input.wait_for(state="visible", timeout=5000)

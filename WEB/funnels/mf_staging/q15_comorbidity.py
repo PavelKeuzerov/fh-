@@ -19,15 +19,12 @@ class Q15_comorbidity(BasePage):
         super().__init__(page)
 
     def select_comorbidity(self, choices: list[str]):
-        """Выбирает один или несколько чекбоксов через label"""
         for choice in choices:
             label = self.page.locator(f'label[for="{choice}"]')
             label.wait_for(state="visible", timeout=15000)
 
-            # Клик по label, чтобы сработал JS
             label.click()
 
-            # Проверяем, что элемент действительно выбран
             assert label.get_attribute("aria-checked") == "true", f"{choice} не выбран"
 
         print(f"✅ Выбраны состояния: {', '.join(choices)}")

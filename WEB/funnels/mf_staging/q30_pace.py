@@ -18,7 +18,6 @@ class Q30_Pace(BasePage):
         selector = self.CHOICES.get(key)
         if selector:
             print(f"🔹 Выбираем вариант для вопроса 30: {value}")
-            # Безопасный клик через label
             self.page.locator(selector).click()
             print(f"✅ Вариант '{value}' выбран")
         else:

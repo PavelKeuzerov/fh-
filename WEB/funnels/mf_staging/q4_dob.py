@@ -9,10 +9,8 @@ class Q4_dob(BasePage):
         super().__init__(page)
 
     def enter_dob(self, date_value="11-11-1987"):
-        # Ждём появления поля
         self.safe_wait_for_selector(self.DOB_INPUT)
 
-        # Ввод даты через JS, чтобы сработали все слушатели событий
         self.page.eval_on_selector(
             self.DOB_INPUT,
             f"""el => {{
@@ -23,7 +21,5 @@ class Q4_dob(BasePage):
             }}"""
         )
 
-        # Небольшая пауза для срабатывания JS
         self.page.wait_for_timeout(300)
-
         print(f"✅ Введена дата рождения: {date_value}")

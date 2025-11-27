@@ -7,7 +7,7 @@ class Q20_Depression(BasePage):
         print(f"⏳ Жду переход на страницу с частью URL: {part}")
         self.page.wait_for_url(f"**/{part}", timeout=timeout)
         print(f"✅ Перешли на страницу с частью URL: {part}")
-        return self  # ✅ обязательно для чейнинга
+        return self
 
     def select_frequency(self, value: str):
         print("🔹 Заполняем вопрос 20 (Depression)...")
@@ -15,4 +15,4 @@ class Q20_Depression(BasePage):
             self.safe_click(self.CHOICE_NOT_AT_ALL)
         else:
             print(f"⚠️ Неизвестное значение: {value}")
-        return self  # ✅ обязательно для чейнинга
+        return self

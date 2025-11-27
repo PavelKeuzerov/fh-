@@ -54,7 +54,7 @@ class BasePage:
             time.sleep(0.2)
         raise TimeoutError(f"Не удалось выбрать вариант {selector} за {timeout}s")
 
-    def wait_for_url_part(self, part: str, timeout: int = 3000):
+    def wait_for_url_part(self, part: str, timeout: int = 10000):
         """Ожидание, пока URL содержит нужную часть."""
         try:
             self.page.wait_for_url(f"**/{part}", timeout=timeout)

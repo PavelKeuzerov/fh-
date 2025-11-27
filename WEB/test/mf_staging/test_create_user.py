@@ -17,6 +17,7 @@ from WEB.funnels.mf_staging.q34_order_now import Q34_OrderNow
 from WEB.funnels.mf_staging.q35_shipping_address import Q35_ShippingAddress
 from WEB.funnels.mf_staging.q36_payment import Q36_Payment
 from WEB.funnels.mf_staging.q3_gender import Q3_gender
+from WEB.funnels.mf_staging.q40_results_plan_choice import Q40_ResultsPlanChoice
 from WEB.funnels.mf_staging.q4_dob import Q4_dob
 from WEB.funnels.mf_staging.q5_bmi import Q5_bmi
 from WEB.funnels.mf_staging.q6_goal_weight import Q6_goal_weight
@@ -37,6 +38,9 @@ from WEB.funnels.mf_staging.q20_depression import Q20_Depression
 from WEB.funnels.mf_staging.q21_bariatric_surgery import Q21_BariatricSurgery
 from WEB.funnels.mf_staging.q22_weight_change import Q22_WeightChange
 from WEB.funnels.mf_staging.q37_account import Q37_Account
+from WEB.funnels.mf_staging.q38_add_to_my_plan import Q38_AddToMyPlan
+from WEB.funnels.mf_staging.q39_results_med_choice import Q39_ResultsMedChoice
+from WEB.funnels.mf_staging.q40_results_plan_choice import Q40_ResultsPlanChoice
 
 def get_user_info():
     full_name = input("Введите ваше полное имя: ")
@@ -44,14 +48,15 @@ def get_user_info():
     return {"full_name": full_name, "email": email}
 
 
-def test_completed_quiz(page, user_info):
+def test_completed_quiz(page, user_info, med_choice):
     full_name = user_info["full_name"]
     email = user_info["email"]
 
-    Q1_goals(page).choice_all_the_above()
+    Q1_goals(page).choose(Q1_goals.CHOICE_MAINTAIN_BODY)
+    Common.click_next(page)
     Q2_difficult(page).choice_hunger_cravings()
     Common.click_next(page)
-    Q3_gender(page).choice_male()
+    Q3_gender(page).choose_sex(Q3_gender.CHOICE_MALE)
     Q4_dob(page).enter_dob()
     Common.click_next(page)
     Q5_bmi(page).enter_bmi()
@@ -64,12 +69,12 @@ def test_completed_quiz(page, user_info):
     Common.click_next(page)
     Q8_conditions(page).select_condition(Q8_conditions.NONE)
     Q9_needles(page).select_comfort_level(Q9_needles.EXTREMELY_COMFORTABLE)
-    Q10_muscle_goal(page).select_goal(Q10_muscle_goal.MAINTAIN_MUSCLE)
+    Q10_muscle_goal(page).select_goal(Q10_muscle_goal.BUILD_STRENGTH_AND_MUSCLE)
     Q11_side_effects(page).select_concern_level(Q11_side_effects.NOT_CONCERNED)
     Q12_nausea(page).select_nausea_impact(Q12_nausea.NO)
-    Q13_improve(page).select_improvements([Q13_improve.SLEEP])
+    Q13_improve(page).select_improvements(Q13_improve.SLEEP)
     Common.click_next(page)
-    Q14_med_choice(page).select_medication(Q14_med_choice.OZEM_INJ)
+    Q14_med_choice(page).select_medication(med_choice)
     Common.click_next(page)
     Q15_comorbidity(page).select_comorbidity([Q15_comorbidity.NONE])
     Q16_type2_diabetes(page).select_option(Q16_type2_diabetes.NO)
@@ -79,7 +84,6 @@ def test_completed_quiz(page, user_info):
     Q20_Depression(page).wait_for_url_part("depression").select_frequency("not_at_all")
     Q21_BariatricSurgery(page).wait_for_url_part("bariatric-gastric-surgery").select_surgery("not_at_all")
     Q22_WeightChange(page).wait_for_url_part("weight-change").select_change("not_at_all")
-    InterstitialReasonsPage(page).wait_for_url_part("interstitial-reasons")
     Common.click_next(page)
     Q23_BloodPressure(page).wait_for_page().select_option("normal")
     Q24_HeartRate(page).wait_for_page().select_option("normal_60_100")
@@ -93,15 +97,12 @@ def test_completed_quiz(page, user_info):
     Q31_PaceConfirmation(page).wait_for_page().select_option("yes_amazing")
     Common.click_next(page)
     Q32_Progress(page).wait_for_completion().wait_for_next_page()
-
-    # Используем данные пользователя для заполнения формы
     Q33_UserInfo(page).wait_for_page().fill_user_info(
         full_name=full_name,
         email=email,
         phone="+12015550123"
     ).submit().wait_for_results_page()
-
-    Q34_OrderNow(page).wait_for_page().click_order_now().wait_for_next_page()
+    Q40_ResultsPlanChoice(page).select_plan("3 Month Program").continue_to_checkout()
     Q35_ShippingAddress(page)\
         .fill_address("1 First American Way")\
         .fill_optional_fields(city="Santa Ana", state="CA", postal="92707")\
@@ -113,7 +114,7 @@ def test_completed_quiz(page, user_info):
     ).pay_now()
     Q37_Account(page).enter_password_and_submit()
 
-    print(f"🔹 Вводим email: {email}")
+    print(f"🔹 Ваш email: {email}")
 
 
 

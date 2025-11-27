@@ -21,4 +21,4 @@ class Q24_HeartRate(BasePage):
             self.safe_click(selector)
         else:
             print(f"⚠️ Неизвестный вариант: {option}")
-        return self  # для чейнинга
+        return self
