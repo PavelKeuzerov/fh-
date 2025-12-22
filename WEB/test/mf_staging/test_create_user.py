@@ -41,16 +41,19 @@ from WEB.funnels.mf_staging.q37_account import Q37_Account
 from WEB.funnels.mf_staging.q38_add_to_my_plan import Q38_AddToMyPlan
 from WEB.funnels.mf_staging.q39_results_med_choice import Q39_ResultsMedChoice
 from WEB.funnels.mf_staging.q40_results_plan_choice import Q40_ResultsPlanChoice
+from WEB.funnels.mf_staging.landing_page import LandingPage
 
-def get_user_info():
-    full_name = input("Введите ваше полное имя: ")
-    email = input("Введите ваш email: ")
-    return {"full_name": full_name, "email": email}
+# def get_user_info():
+#     full_name = input("Введите ваше полное имя: ")
+#     email = input("Введите ваш email: ")
+#     return {"full_name": full_name, "email": email}
 
 
 def test_completed_quiz(page, user_info, med_choice):
     full_name = user_info["full_name"]
     email = user_info["email"]
+
+    LandingPage(page).open_and_go_to_funnel()
 
     Q1_goals(page).choose(Q1_goals.CHOICE_MAINTAIN_BODY)
     Common.click_next(page)
@@ -112,6 +115,7 @@ def test_completed_quiz(page, user_info, med_choice):
         expiry="12/34",
         cvc="123"
     ).pay_now()
+    Q38_AddToMyPlan(page).wait_for_page().click_add_to_my_plan()
     Q37_Account(page).enter_password_and_submit()
 
     print(f"🔹 Ваш email: {email}")

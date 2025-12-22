@@ -81,17 +81,18 @@ def results_plan():
     value = input("Введите цифру (1–2): ").strip()
 
     mapping = {
-        "1": Q40_ResultsPlanChoice.PLAN_3_MONTH,
-        "2": Q40_ResultsPlanChoice.PLAN_MONTHLY,
+        "1": "3 Month Program",
+        "2": "Monthly",
     }
 
     if value not in mapping:
         print("⚠️ Неверный ввод — по умолчанию выбран 3 Month Program")
-        return Q40_ResultsPlanChoice.PLAN_3_MONTH
+        return "3 Month Program"
 
     choice = mapping[value]
     print(f"✅ Вы выбрали: {choice}")
     return choice
+
 
 @pytest.fixture(scope="session")
 def results_med_choice():

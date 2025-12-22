@@ -33,7 +33,7 @@ class Q35_ShippingAddress(BasePage):
                         self.state_select = frame.locator("#Field-administrativeAreaInput")
                         self.postal_input = frame.locator("#Field-postalCodeInput")
                         self.submit_button = frame.locator("button:has-text('Continue')")
-                        print(f"✅ Поле адреса найдено внутри iframe: {frame.url}")
+                        # print(f"✅ Поле адреса найдено внутри iframe: {frame.url}")
                         return self
 
                 if self.page.locator("#Field-addressLine1Input").is_visible():
