@@ -43,15 +43,9 @@ from WEB.funnels.mf_staging.q39_results_med_choice import Q39_ResultsMedChoice
 from WEB.funnels.mf_staging.q40_results_plan_choice import Q40_ResultsPlanChoice
 from WEB.funnels.mf_staging.landing_page import LandingPage
 
-# def get_user_info():
-#     full_name = input("Введите ваше полное имя: ")
-#     email = input("Введите ваш email: ")
-#     return {"full_name": full_name, "email": email}
 
-
-def test_completed_quiz(page, user_info, med_choice):
-    full_name = user_info["full_name"]
-    email = user_info["email"]
+def test_completed_quiz(page, med_choice, generate_user_data):
+    email = generate_user_data["email"]
 
     LandingPage(page).open_and_go_to_funnel()
 
@@ -101,9 +95,6 @@ def test_completed_quiz(page, user_info, med_choice):
     Common.click_next(page)
     Q32_Progress(page).wait_for_completion().wait_for_next_page()
     Q33_UserInfo(page).wait_for_page().fill_user_info(
-        full_name=full_name,
-        email=email,
-        phone="+12015550123"
     ).submit().wait_for_results_page()
     Q40_ResultsPlanChoice(page).select_plan("3 Month Program").continue_to_checkout()
     Q35_ShippingAddress(page)\

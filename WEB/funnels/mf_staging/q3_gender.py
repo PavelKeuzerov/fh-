@@ -10,7 +10,6 @@ class Q3_gender(BasePage):
         super().__init__(page)
 
     def choose_sex(self, locator: str):
-        """Выбираем опцию на странице пола без перехода"""
         self.safe_wait_for_selector(locator)
         self.safe_click(locator)
         print(f"✅ Выбран вариант: {locator}")

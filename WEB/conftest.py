@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 from WEB.funnels.mf_staging.q14_med_choice import Q14_med_choice
 from WEB.funnels.mf_staging.q39_results_med_choice import Q39_ResultsMedChoice
 from WEB.funnels.mf_staging.q40_results_plan_choice import Q40_ResultsPlanChoice
-
+from utils.fake_user import generate_user
 
 
 def pytest_addoption(parser):
@@ -138,4 +138,7 @@ def results_plan12_6_3_month():
     print(f"✅ Вы выбрали: {choice}")
     return choice
 
+@pytest.fixture(scope="session")
+def generate_user_data():
+    return generate_user()
 
