@@ -8,7 +8,7 @@ class Q35_ShippingAddress(BasePage):
         super().__init__(page)
 
         self.page = page
-        self.frame = page  # по умолчанию основной документ
+        self.frame = page
         self.address_input = None
         self.city_input = None
         self.state_select = None
@@ -23,7 +23,6 @@ class Q35_ShippingAddress(BasePage):
         start = time.time()
         while time.time() - start < timeout / 1000:
             try:
-                # Проверяем iframe Stripe
                 for frame in self.page.frames:
                     locator = frame.locator("#Field-addressLine1Input")
                     if locator.count() > 0 and locator.is_visible():
@@ -33,7 +32,6 @@ class Q35_ShippingAddress(BasePage):
                         self.state_select = frame.locator("#Field-administrativeAreaInput")
                         self.postal_input = frame.locator("#Field-postalCodeInput")
                         self.submit_button = frame.locator("button:has-text('Continue')")
-                        # print(f"✅ Поле адреса найдено внутри iframe: {frame.url}")
                         return self
 
                 if self.page.locator("#Field-addressLine1Input").is_visible():

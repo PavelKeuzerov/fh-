@@ -43,10 +43,10 @@ from WEB.funnels.mf_staging.q39_results_med_choice import Q39_ResultsMedChoice
 from WEB.funnels.mf_staging.q40_results_plan_choice import Q40_ResultsPlanChoice
 from WEB.funnels.mf_staging.landing_page import LandingPage
 
-# def get_user_info():
-#     full_name = input("Введите ваше полное имя: ")
-#     email = input("Введите ваш email: ")
-#     return {"full_name": full_name, "email": email}
+def get_user_info():
+    full_name = input("Введите ваше полное имя: ")
+    email = input("Введите ваш email: ")
+    return {"full_name": full_name, "email": email}
 
 
 def test_completed_quiz(page, user_info, med_choice):

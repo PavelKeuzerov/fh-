@@ -1,3 +1,23 @@
-.idea
-venv
-WEB/test/builds/
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Pytest / caches
+.pytest_cache/
+
+# Builds
+dist/
+build/
+
+# OS
+.DS_Store
+
+# Allure
+allure-report/
+
+# Binaries
+*.exe
+*.bin
+
