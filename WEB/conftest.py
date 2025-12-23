@@ -3,7 +3,7 @@ import pytest
 from playwright.sync_api import sync_playwright
 from WEB.funnels.mf_staging.q14_med_choice import Q14_med_choice
 from WEB.funnels.mf_staging.q39_results_med_choice import Q39_ResultsMedChoice
-from WEB.funnels.mf_staging.q40_results_plan_choice import Q40_ResultsPlanChoice
+from WEB.funnels.mf_staging.q40_results_plan_choice_inj import Q40_ResultsPlanChoiceInj
 from utils.fake_user import generate_user
 
 
@@ -124,14 +124,14 @@ def results_plan12_6_3_month():
     value = input("Введите цифру (1–3): ").strip()
 
     mapping = {
-        "1": Q40_ResultsPlanChoice.PLAN_12_MONTH,
-        "2": Q40_ResultsPlanChoice.PLAN_6_MONTH,
-        "3": Q40_ResultsPlanChoice.PLAN_12_WEEK,
+        "1": Q40_ResultsPlanChoiceInj.PLAN_12_MONTH,
+        "2": Q40_ResultsPlanChoiceInj.PLAN_6_MONTH,
+        "3": Q40_ResultsPlanChoiceInj.PLAN_12_WEEK,
     }
 
     if value not in mapping:
         print("⚠️ Неверный ввод — по умолчанию выбран 12 month plan")
-        return Q40_ResultsPlanChoice.PLAN_12_MONTH
+        return Q40_ResultsPlanChoiceInj.PLAN_12_MONTH
 
     choice = mapping[value]
     print(f"✅ Вы выбрали: {choice}")

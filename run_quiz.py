@@ -7,7 +7,7 @@ from WEB.funnels.mf_staging.q2_difficult import Q2_difficult
 from WEB.funnels.mf_staging.q38_add_to_my_plan import Q38_AddToMyPlan
 from WEB.funnels.mf_staging.q39_results_med_choice import Q39_ResultsMedChoice
 from WEB.funnels.mf_staging.q3_gender import Q3_gender
-from WEB.funnels.mf_staging.q40_results_plan_choice import Q40_ResultsPlanChoice
+from WEB.funnels.mf_staging.q40_results_plan_choice_inj import Q40_ResultsPlanChoiceInj
 from WEB.funnels.mf_staging.q4_dob import Q4_dob
 from WEB.funnels.mf_staging.q5_bmi import Q5_bmi
 from WEB.funnels.mf_staging.q6_goal_weight import Q6_goal_weight
@@ -126,7 +126,7 @@ def test_completed_quiz(page, user_info, med_choice):
         email=email,
         phone="+12015550123"
     ).submit().wait_for_results_page()
-    Q40_ResultsPlanChoice(page).select_plan("3 Month Program").continue_to_checkout()
+    Q40_ResultsPlanChoiceInj(page).select_plan("3 Month Program").continue_to_checkout()
     Q35_ShippingAddress(page)\
         .fill_address("1 First American Way")\
         .fill_optional_fields(city="Santa Ana", state="CA", postal="92707")\
