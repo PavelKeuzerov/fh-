@@ -42,3 +42,7 @@ class Q33_UserInfo(BasePage):
         print("⏳ Жду страницу результатов после отправки...")
         self.page.wait_for_url("**/results/**", timeout=timeout)
         return self
+<<<<<<< HEAD
+=======
+
+>>>>>>> main

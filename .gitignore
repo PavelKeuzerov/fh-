@@ -1,8 +1,33 @@
+<<<<<<< HEAD
 .idea
 venv
 WEB/test/builds/
 # Python cache
+=======
+# Python
+>>>>>>> main
 __pycache__/
 *.pyc
 *.pyo
 *.pyd
+<<<<<<< HEAD
+=======
+
+# Pytest / caches
+.pytest_cache/
+
+# Builds
+dist/
+build/
+
+# OS
+.DS_Store
+
+# Allure
+allure-report/
+
+# Binaries
+*.exe
+*.bin
+
+>>>>>>> main

@@ -43,6 +43,13 @@ from WEB.funnels.mf_staging.q39_results_med_choice import Q39_ResultsMedChoice
 from WEB.funnels.mf_staging.q40_results_plan_choice import Q40_ResultsPlanChoice
 from WEB.funnels.mf_staging.landing_page import LandingPage
 
+<<<<<<< HEAD:WEB/test/mf_staging/test_create_user_glp_1.py
+=======
+def get_user_info():
+    full_name = input("Введите ваше полное имя: ")
+    email = input("Введите ваш email: ")
+    return {"full_name": full_name, "email": email}
+>>>>>>> main:WEB/test/mf_staging/test_create_user.py
 
 def test_completed_quiz(page, generate_user_data):
     full_name = generate_user_data["full_name"]

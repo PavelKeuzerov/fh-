@@ -17,9 +17,8 @@ def playwright_instance():
 
 @pytest.fixture(scope="function")
 def context(playwright_instance, request):
-    # Получаем CLI-флаг
     headless_cli = request.config.getoption("--headless")
-    headless = headless_cli  # без CI, пока учитываем только флаг
+    headless = headless_cli
 
     browser = playwright_instance.chromium.launch(headless=headless)
     context = browser.new_context(viewport={"width": 1920, "height": 1080})
