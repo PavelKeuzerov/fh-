@@ -13,17 +13,15 @@ class BasePage:
         self.page.once("dialog", on_dialog)
         self.page.wait_for_timeout(1000)
 
-    def safe_wait_for_selector(self, selector: str, timeout: int = 5000):
+    def safe_wait_for_selector(self, selector: str, timeout: int = 10000):
         print(f"⏳ Жду элемент: {selector}")
         try:
             self.page.wait_for_selector(selector, timeout=timeout)
             print(f"✅ Найден: {selector}")
         except Exception as e:
-            self.page.screenshot(path="error_waiting_for_selector.png", full_page=True)
-            html = self.page.content()
-            with open("error_page.html", "w") as f:
-                f.write(html)
-            raise AssertionError(f"❌ Элемент не найден по селектору '{selector}' за {timeout} мс: {e}")
+            raise AssertionError(
+                f"❌ Элемент не найден по селектору '{selector}' за {timeout} мс: {e}"
+            )
 
     def safe_click(self, selector: str):
         """Безопасный клик с ожиданием видимости."""

@@ -14,7 +14,6 @@ class Q14_med_choice(BasePage):
     def __init__(self, page: Page):
         super().__init__(page)
 
-
     def select_medication(self, choice_id: str):
         selector = f'label[for="{choice_id}"]'
         fallback = f'label:has(input[id="{choice_id}"])'

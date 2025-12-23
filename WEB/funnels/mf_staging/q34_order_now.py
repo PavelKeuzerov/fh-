@@ -25,7 +25,6 @@ class Q34_OrderNow(BasePage):
 
     def wait_for_next_page(self):
         print("⏳ Жду перехода на страницу Checkout...")
-        # Ждём, пока URL изменится на страницу checkout (или содержит /order)
         self.page.wait_for_url("**/order**", timeout=30000)
         print(f"✅ Перешли на страницу Checkout: {self.page.url}")
         return self

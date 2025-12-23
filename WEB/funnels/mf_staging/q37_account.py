@@ -53,7 +53,6 @@ class Q37_Account(BasePage):
         super().__init__(page)
 
     def enter_password_and_submit(self):
-        from playwright.sync_api import expect
 
         print("⏳ Ждём появления поля пароля...")
         password_input = self.page.locator("input[type='password'][data-path='password']")
@@ -62,17 +61,13 @@ class Q37_Account(BasePage):
         password = "111111"
         print(f"🔐 Вводим пароль посимвольно: {password}")
 
-        # Очищаем поле
         password_input.fill("")
 
-        # Фокусируем и вводим посимвольно
         password_input.focus()
         for ch in password:
             password_input.type(ch, delay=50)
-            # Небольшая пауза после каждого символа, чтобы триггерить валидаторы
             self.page.wait_for_timeout(50)
 
-        # Убираем фокус, чтобы триггернуть валидацию
         password_input.evaluate("el => el.blur()")
         self.page.wait_for_timeout(200)
 
@@ -85,7 +80,6 @@ class Q37_Account(BasePage):
             if submit_button.is_enabled():
                 print("✅ Кнопка активировалась!")
                 break
-            # Иногда нужно "пошевелить" кнопку, чтобы Stripe триггернул enable
             submit_button.scroll_into_view_if_needed()
             self.page.wait_for_timeout(500)
         else:

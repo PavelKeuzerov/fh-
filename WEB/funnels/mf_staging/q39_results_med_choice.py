@@ -2,9 +2,7 @@ from playwright.sync_api import Page
 from WEB.funnels.base_page import BasePage
 
 class Q39_ResultsMedChoice(BasePage):
-    """Вопрос: выбор медикамента на странице результатов"""
 
-    # Варианты (названия для удобства)
     TIRZEPATIDE = "Tirzepatide"
     SEMAGLUTIDE = "Semaglutide"
 

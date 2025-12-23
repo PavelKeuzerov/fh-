@@ -14,7 +14,6 @@ class Q2_difficult(BasePage):
         self.safe_wait_for_selector(self.CHOICE_HUNGER_CRAVINGS, timeout=10000)
         print("🌐 Открыт Q2: Dealing with hunger/cravings")
 
-    # Выбор варианта
     def choice_hunger_cravings(self):
         self.safe_click(self.CHOICE_HUNGER_CRAVINGS)
         print("✅ Выбран вариант 'Dealing with hunger/cravings'")

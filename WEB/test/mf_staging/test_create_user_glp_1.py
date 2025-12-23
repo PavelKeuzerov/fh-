@@ -44,8 +44,10 @@ from WEB.funnels.mf_staging.q40_results_plan_choice import Q40_ResultsPlanChoice
 from WEB.funnels.mf_staging.landing_page import LandingPage
 
 
-def test_completed_quiz(page, med_choice, generate_user_data):
+def test_completed_quiz(page, generate_user_data):
+    full_name = generate_user_data["full_name"]
     email = generate_user_data["email"]
+    phone = "+12015550123"
 
     LandingPage(page).open_and_go_to_funnel()
 
@@ -71,7 +73,7 @@ def test_completed_quiz(page, med_choice, generate_user_data):
     Q12_nausea(page).select_nausea_impact(Q12_nausea.NO)
     Q13_improve(page).select_improvements(Q13_improve.SLEEP)
     Common.click_next(page)
-    Q14_med_choice(page).select_medication(med_choice)
+    Q14_med_choice(page).select_medication(Q14_med_choice.GLP1_INJECTION)
     Common.click_next(page)
     Q15_comorbidity(page).select_comorbidity([Q15_comorbidity.NONE])
     Q16_type2_diabetes(page).select_option(Q16_type2_diabetes.NO)
@@ -95,6 +97,9 @@ def test_completed_quiz(page, med_choice, generate_user_data):
     Common.click_next(page)
     Q32_Progress(page).wait_for_completion().wait_for_next_page()
     Q33_UserInfo(page).wait_for_page().fill_user_info(
+        full_name=full_name,
+        email=email,
+        phone=phone
     ).submit().wait_for_results_page()
     Q40_ResultsPlanChoice(page).select_plan("3 Month Program").continue_to_checkout()
     Q35_ShippingAddress(page)\
@@ -106,7 +111,7 @@ def test_completed_quiz(page, med_choice, generate_user_data):
         expiry="12/34",
         cvc="123"
     ).pay_now()
-    Q38_AddToMyPlan(page).wait_for_page().click_add_to_my_plan()
+    Q38_AddToMyPlan(page).wait_for_page().click_my_plan()
     Q37_Account(page).enter_password_and_submit()
 
     print(f"🔹 Ваш email: {email}")

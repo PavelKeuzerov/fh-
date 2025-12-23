@@ -9,10 +9,8 @@ class Q16_type2_diabetes:
         self.page = page
 
     def select_option(self, option: str):
-        """Выбирает вариант ответа (Yes / No) через label"""
         label = self.page.locator(f'label[for="{option}"]')
         label.wait_for(state="visible", timeout=5000)
-
         label.click()
 
         assert label.get_attribute("aria-checked") == "true", f"{option} не выбран"

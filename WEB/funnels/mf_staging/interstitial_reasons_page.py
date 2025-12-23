@@ -5,5 +5,5 @@ class InterstitialReasonsPage(BasePage):
         print(f"⏳ Жду переход на страницу с частью URL: {part}")
         self.page.wait_for_url(f"**/{part}", timeout=timeout)
         print(f"✅ Перешли на страницу с частью URL: {part}")
-        return self  # <- ОБЯЗАТЕЛЬНО
+        return self
 

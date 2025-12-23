@@ -2,7 +2,6 @@ from playwright.sync_api import Page
 
 from WEB.funnels.base_page import BasePage
 
-
 class Q15_comorbidity(BasePage):
     NONE = "none"
     PREDIABETES = "prediabetes"

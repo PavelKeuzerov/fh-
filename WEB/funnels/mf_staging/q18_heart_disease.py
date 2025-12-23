@@ -22,5 +22,4 @@ class Q18_HeartDisease(BasePage):
         checked = self.page.evaluate(f'document.getElementById("{choice}").checked')
         assert checked, f"❌ Радио-кнопка {choice} не выбрана"
         print(f"✅ Выбран вариант {choice} через JS")
-
         self.page.wait_for_timeout(500)

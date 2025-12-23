@@ -27,9 +27,7 @@ class Q13_improve(BasePage):
         super().__init__(page)
 
     def select_improvements(self, choices: list[str] | str):
-        """Выбирает чекбоксы улучшений.
-        Можно передать список значений или строку 'all' для выбора всех вариантов.
-        """
+
         if choices == "all":
             choices = self.ALL_CHOICES
         elif isinstance(choices, str):
@@ -42,7 +40,6 @@ class Q13_improve(BasePage):
             label = self.page.locator(selector)
             label.click()
 
-            # Проверка, что чекбокс выбран
             input_elem = label.locator("input")
             assert input_elem.get_attribute("checked") is not None or label.get_attribute(
                 "aria-checked") == "true", f"{choice} не выбран"
