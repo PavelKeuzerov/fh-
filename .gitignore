@@ -10,8 +10,6 @@ __pycache__/
 *.pyc
 *.pyo
 *.pyd
-<<<<<<< HEAD
-=======
 
 # Pytest / caches
 .pytest_cache/
@@ -29,5 +27,3 @@ allure-report/
 # Binaries
 *.exe
 *.bin
-
->>>>>>> main
