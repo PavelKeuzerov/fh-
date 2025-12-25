@@ -11,4 +11,3 @@ class Q7_state(BasePage):
         self.safe_wait_for_selector(self.STATE_SELECT)
         select_elem = self.page.locator(self.STATE_SELECT)
         select_elem.select_option(state_value)
-        print(f"✅ Выбран штат: {state_value}")

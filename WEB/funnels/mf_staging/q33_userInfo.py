@@ -7,10 +7,8 @@ class Q33_UserInfo(BasePage):
     SUBMIT_BUTTON = 'button:has-text("View results")'
 
     def wait_for_page(self, url_part: str = "approval", timeout: int = 30000):
-        print(f"⏳ Жду страницу User Info (URL содержит '{url_part}')...")
         self.page.wait_for_url(f"**/{url_part}**", timeout=timeout)
         self.page.wait_for_selector(self.FULL_NAME_INPUT, state="visible", timeout=timeout)
-        print("✅ Страница User Info открыта")
         return self
 
     def fill_user_info(self, full_name: str, email: str, phone: str):
@@ -27,7 +25,6 @@ class Q33_UserInfo(BasePage):
         return self
 
     def submit(self):
-        print("➡️ Сабмитим форму через JS (надёжно)")
         self.page.evaluate("""
             () => {
                 const form = document.querySelector('form');
@@ -35,11 +32,9 @@ class Q33_UserInfo(BasePage):
             }
         """)
         self.page.wait_for_url("**/results/**", timeout=60000)
-        print("✅ Результаты загружены")
         return self
 
     def wait_for_results_page(self, timeout=60000):
-        print("⏳ Жду страницу результатов после отправки...")
         self.page.wait_for_url("**/results/**", timeout=timeout)
         return self
 

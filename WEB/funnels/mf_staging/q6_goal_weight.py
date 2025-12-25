@@ -18,5 +18,3 @@ class Q6_goal_weight(BasePage):
         weight_elem.evaluate("el => el.dispatchEvent(new Event('input', { bubbles: true }))")
         weight_elem.evaluate("el => el.dispatchEvent(new Event('change', { bubbles: true }))")
         weight_elem.evaluate("el => el.blur()")
-
-        print(f"✅ Введён Goal Weight: {weight}")

@@ -8,19 +8,11 @@ class Q30_Pace(BasePage):
     }
 
     def wait_for_page(self, timeout=10000):
-        print("⏳ Жду страницу 'How fast would you prefer to lose weight?'...")
         self.page.wait_for_selector('form#survey-form', timeout=timeout)
-        print("✅ Страница 'Pace' открыта")
         return self
 
     def select_option(self, value: str):
         key = value.lower().replace(" ", "_")
         selector = self.CHOICES.get(key)
-        if selector:
-            print(f"🔹 Выбираем вариант для вопроса 30: {value}")
-            self.page.locator(selector).click()
-            print(f"✅ Вариант '{value}' выбран")
-        else:
-            print(f"⚠️ Неизвестное значение для вопроса 30: {value}")
-        return self
+        self.page.locator(selector).click()
 

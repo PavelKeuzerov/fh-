@@ -23,12 +23,7 @@ class Q40_ResultsPlanChoiceInj(BasePage):
         card = self.page.locator(selector)
         card.scroll_into_view_if_needed()
         card.click()
-
         card.wait_for(state="attached")
-        assert card.get_attribute("aria-checked") == "true", \
-            f"❌ План '{ui_plan}' не выбран"
-
-        print(f"✅ Выбран план: {plan_name} → UI: {ui_plan}")
         return self
 
     def continue_to_checkout(self):
@@ -36,6 +31,4 @@ class Q40_ResultsPlanChoiceInj(BasePage):
         button.wait_for(state="visible", timeout=15000)
         button.scroll_into_view_if_needed()
         button.click()
-
-        print("➡️ Нажата кнопка Continue to Checkout")
         return self

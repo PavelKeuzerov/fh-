@@ -8,8 +8,4 @@ class Q22_WeightChange(BasePage):
         return self
 
     def select_change(self, value: str):
-        print("🔹 Заполняем вопрос 22 (Weight Change)...")
-        if value == "not_at_all":
-            self.safe_click(self.CHOICE_NOT_AT_ALL)
-        else:
-            print(f"⚠️ Неизвестное значение: {value}")
+         self.safe_click(self.CHOICE_NOT_AT_ALL)

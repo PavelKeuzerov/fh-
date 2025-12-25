@@ -14,4 +14,3 @@ class Q10_muscle_goal(BasePage):
         label = self.page.locator(f'label:has(input[value="{value}"])')
         self.safe_wait_for_selector(f'label:has(input[value="{value}"])')
         label.click()
-        print(f"✅ Выбрана цель: {value}")

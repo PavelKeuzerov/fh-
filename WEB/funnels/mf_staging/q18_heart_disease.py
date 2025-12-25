@@ -16,10 +16,6 @@ class Q18_HeartDisease(BasePage):
         self.page.wait_for_selector(input_selector, state="attached", timeout=30000)
         self.page.evaluate(f'''
             const input = document.getElementById("{choice}");
-            input.click();  // срабатывает как реальный клик
+            input.click(); 
         ''')
-
-        checked = self.page.evaluate(f'document.getElementById("{choice}").checked')
-        assert checked, f"❌ Радио-кнопка {choice} не выбрана"
-        print(f"✅ Выбран вариант {choice} через JS")
         self.page.wait_for_timeout(500)

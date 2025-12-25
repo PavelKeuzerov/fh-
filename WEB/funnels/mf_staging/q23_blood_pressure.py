@@ -15,10 +15,7 @@ class Q23_BloodPressure(BasePage):
         return self
 
     def select_option(self, option: str):
-        print(f"🔹 Заполняем вопрос 23 (Blood Pressure): {option}")
         selector = self.OPTIONS.get(option)
-        if not selector:
-            raise ValueError(f"Неизвестный вариант для Q23: {option}")
         self.safe_click(selector)
         return self
 

@@ -27,3 +27,6 @@ allure-report/
 # Binaries
 *.exe
 *.bin
+
+.daily_user_counter.json
+/WEB/test/mf_staging/.daily_user_counter.json

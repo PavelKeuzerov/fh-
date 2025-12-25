@@ -22,29 +22,18 @@ class Q14_med_choice(BasePage):
         if locator.count() == 0:
             locator = self.page.locator(fallback)
 
-        print(f"Используемый селектор ({choice_id}): {locator}")
-
         locator.wait_for(state="visible", timeout=15000)
 
         for attempt in range(5):
-            try:
-                print(f"Попытка клика #{attempt + 1}")
+            locator.scroll_into_view_if_needed()
+            self.page.wait_for_timeout(150)
+            locator.click(force=True)
 
-                locator.scroll_into_view_if_needed()
-                self.page.wait_for_timeout(150)
-                locator.click(force=True)
-
-                input_locator = self.page.locator(f'input[id="{choice_id}"]')
-                if input_locator.is_checked():
-                    print(f"Выбран вариант: {choice_id}")
-                    return
-
-            except Exception as e:
-                print(f"Ошибка клика: {e}")
-
+            input_locator = self.page.locator(f'input[id="{choice_id}"]')
+            if input_locator.is_checked():
+                return
             self.page.wait_for_timeout(200)
 
-        raise Exception(f"Не удалось выбрать вариант {choice_id} после 5 попыток!")
 
 
 

@@ -45,4 +45,3 @@ class Q13_improve(BasePage):
                 "aria-checked") == "true", f"{choice} не выбран"
             selected_labels.append(choice)
 
-        print(f"✅ Выбраны улучшения: {', '.join(selected_labels)}")

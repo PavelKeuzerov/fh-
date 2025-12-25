@@ -33,7 +33,6 @@ class Q36_Payment:
         card_input.fill(card_number)
         expiry_input.fill(expiry)
         cvc_input.fill(cvc)
-
         return self
 
     def pay_now(self):

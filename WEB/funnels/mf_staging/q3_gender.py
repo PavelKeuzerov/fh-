@@ -12,5 +12,4 @@ class Q3_gender(BasePage):
     def choose_sex(self, locator: str):
         self.safe_wait_for_selector(locator)
         self.safe_click(locator)
-        print(f"✅ Выбран вариант: {locator}")
 

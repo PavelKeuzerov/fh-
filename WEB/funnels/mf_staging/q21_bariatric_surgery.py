@@ -8,9 +8,6 @@ class Q21_BariatricSurgery(BasePage):
         return self
 
     def select_surgery(self, value: str):
-        print("🔹 Заполняем вопрос 21 (Bariatric Surgery)...")
-        if value == "not_at_all":
-            self.safe_click(self.CHOICE_NOT_AT_ALL)
-        else:
-            print(f"⚠️ Неизвестное значение: {value}")
+        self.safe_click(self.CHOICE_NOT_AT_ALL)
+
 

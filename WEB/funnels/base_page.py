@@ -14,17 +14,13 @@ class BasePage:
         self.page.wait_for_timeout(1000)
 
     def safe_wait_for_selector(self, selector: str, timeout: int = 10000):
-        print(f"⏳ Жду элемент: {selector}")
         try:
             self.page.wait_for_selector(selector, timeout=timeout)
-            print(f"✅ Найден: {selector}")
         except Exception as e:
             raise AssertionError(
-                f"❌ Элемент не найден по селектору '{selector}' за {timeout} мс: {e}"
             )
 
     def safe_click(self, selector: str):
-        """Безопасный клик с ожиданием видимости."""
         try:
             self.page.wait_for_selector(selector, state="visible", timeout=2000)
             self.page.click(selector)
@@ -45,7 +41,6 @@ class BasePage:
                     f'document.querySelector("{selector} input, {selector}").checked'
                 )
                 if is_checked:
-                    print(f"✅ Выбран вариант: {selector}")
                     return
             except Exception:
                 pass
@@ -53,9 +48,7 @@ class BasePage:
         raise TimeoutError(f"Не удалось выбрать вариант {selector} за {timeout}s")
 
     def wait_for_url_part(self, part: str, timeout: int = 10000):
-        """Ожидание, пока URL содержит нужную часть."""
         try:
             self.page.wait_for_url(f"**/{part}", timeout=timeout)
-            print(f"✅ Перешли на страницу {part}")
         except Exception as e:
             print(f"❌ Ошибка при ожидании URL {part}: {e}")

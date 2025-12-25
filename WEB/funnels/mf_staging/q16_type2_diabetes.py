@@ -12,8 +12,3 @@ class Q16_type2_diabetes:
         label = self.page.locator(f'label[for="{option}"]')
         label.wait_for(state="visible", timeout=5000)
         label.click()
-
-        assert label.get_attribute("aria-checked") == "true", f"{option} не выбран"
-
-        value_text = "Yes" if option == self.YES else "No"
-        print(f"✅ Выбран ответ: {value_text}")

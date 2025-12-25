@@ -1,7 +1,10 @@
+import json
+
 from faker import Faker
 import random
 from datetime import datetime
 import uuid
+from pathlib import Path
 
 fake = Faker("en_US")
 
@@ -24,18 +27,52 @@ MOVIE_LAST_NAMES = [
     "Anderson", "Smith", "Johns", "Rambo", "Balboa", "Jones", "McClane"
 ]
 
+COUNTER_FILE = Path(".daily_user_counter.json")
+
+# def generate_user():
+#     first_name = random.choice(MOVIE_FIRST_NAMES).capitalize()
+#     last_name = random.choice(MOVIE_LAST_NAMES).capitalize()
+#     full_name = f"{first_name} {last_name}"
+#
+#     date_part = datetime.now().strftime("%m%d")
+#     unique_id = uuid.uuid4().hex[:1]
+#     email = f"test{date_part}_{unique_id}@test.fh.co"
+#
+#     return {
+#         "full_name": full_name,
+#         "email": email
+#     }
+
+
+
+def _get_next_daily_counter():
+    today_full = datetime.now().strftime("%Y%m%d")
+    today_key = datetime.now().strftime("%m%d")
+
+    if COUNTER_FILE.exists():
+        data = json.loads(COUNTER_FILE.read_text())
+    else:
+        data = {}
+
+    if data.get("date") != today_full:
+        data = {"date": today_full, "value": 0}
+
+    data["value"] += 1
+
+    COUNTER_FILE.write_text(json.dumps(data))
+    return data["value"], today_key
+
+
 def generate_user():
+    seq, today_key = _get_next_daily_counter()
+
     first_name = random.choice(MOVIE_FIRST_NAMES).capitalize()
     last_name = random.choice(MOVIE_LAST_NAMES).capitalize()
     full_name = f"{first_name} {last_name}"
-
-    date_part = datetime.now().strftime("%m%d")  # месяц и день
-    unique_id = uuid.uuid4().hex[:4]  # первые 4 символа UUID
-    email = f"{date_part}_{unique_id}@test.fh.co"
+    email = f"test{today_key}_{seq}@test.fh.co"
 
     return {
         "full_name": full_name,
         "email": email
     }
-
 

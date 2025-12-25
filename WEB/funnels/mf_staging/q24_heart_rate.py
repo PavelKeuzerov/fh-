@@ -15,10 +15,6 @@ class Q24_HeartRate(BasePage):
         return self
 
     def select_option(self, option: str):
-        print(f"🔹 Заполняем вопрос 24 (Heart Rate), выбираем: {option}")
         selector = self.OPTIONS.get(option)
-        if selector:
-            self.safe_click(selector)
-        else:
-            print(f"⚠️ Неизвестный вариант: {option}")
+        self.safe_click(selector)
         return self

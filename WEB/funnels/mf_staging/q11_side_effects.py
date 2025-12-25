@@ -13,4 +13,3 @@ class Q11_side_effects(BasePage):
         label = self.page.locator(f'label:has(input[value="{value}"])')
         self.safe_wait_for_selector(f'label:has(input[value="{value}"])')
         label.click()
-        print(f"✅ Выбран уровень беспокойства: {value}")

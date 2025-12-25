@@ -26,7 +26,6 @@ class Q8_conditions(BasePage):
         checkbox_label = self.page.locator(f'label[for="{condition_id}"]')
         self.safe_wait_for_selector(f'label[for="{condition_id}"]')
         checkbox_label.click()
-        print(f"✅ Отмечен чекбокс: {condition_id}")
 
     def select_multiple_conditions(self, condition_ids: list[str]):
         for cid in condition_ids:

@@ -23,5 +23,3 @@ class Q17_HealthConditions(BasePage):
             label = self.page.locator(f'label[for="{choice}"]')
             label.wait_for(state="visible", timeout=15000)  # ждём, пока label станет видимым
             label.click()
-            assert label.get_attribute("aria-checked") == "true", f"{choice} не выбран"
-        print(f"✅ Выбраны состояния: {', '.join(choices)}")

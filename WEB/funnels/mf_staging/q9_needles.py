@@ -14,4 +14,4 @@ class Q9_needles(BasePage):
         radio_label = self.page.locator(f'label:has(input[value="{value}"])')
         self.safe_wait_for_selector(f'label:has(input[value="{value}"])')
         radio_label.click()
-        print(f"✅ Выбран уровень комфорта с иглой: {value}")
+

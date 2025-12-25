@@ -16,9 +16,7 @@ class Q35_ShippingAddress(BasePage):
         self.submit_button = None
 
     def wait_for_checkout_page(self, timeout=45000):
-        print("⏳ Ждём перехода на Checkout page...")
         self.page.wait_for_url("**/order**", timeout=timeout)
-        print("✅ Страница Checkout загружена")
 
         start = time.time()
         while time.time() - start < timeout / 1000:
@@ -41,7 +39,6 @@ class Q35_ShippingAddress(BasePage):
                     self.state_select = self.page.locator("#Field-administrativeAreaInput")
                     self.postal_input = self.page.locator("#Field-postalCodeInput")
                     self.submit_button = self.page.locator("button:has-text('Continue')")
-                    print("✅ Поле адреса появилось на основной странице")
                     return self
 
             except Exception as e:
@@ -52,9 +49,7 @@ class Q35_ShippingAddress(BasePage):
         raise Exception("❌ Поле адреса не появилось на странице Checkout")
 
     def fill_address(self, address: str):
-        print(f"⏳ Вводим адрес: {address}")
         self.wait_for_checkout_page()
-
         self.address_input.click()
         self.address_input.fill(address)
 
@@ -62,32 +57,25 @@ class Q35_ShippingAddress(BasePage):
         try:
             autocomplete_div.wait_for(state="visible", timeout=10000)
             autocomplete_div.click(force=True)
-            print("✅ Адрес выбран из автокомплита")
         except Exception:
-            print("⚠️ Автокомплит не появился, используем введённый адрес")
             self.address_input.fill(address)
 
         if not self.address_input.input_value():
-            print("⚠️ Адресное поле пустое, вводим вручную ещё раз")
             self.address_input.fill(address)
 
         return self
 
     def fill_optional_fields(self, city: str, state: str, postal: str):
-        print(f"⏳ Заполняем город: {city}, штат: {state}, почтовый индекс: {postal}")
         self.city_input.fill(city)
         self.state_select.select_option(state)
         self.postal_input.fill(postal)
         return self
 
     def submit_address(self):
-        print("🔍 Нажимаем Continue to Payment...")
         btn = self.page.locator("button:has-text('Continue to Payment')").first
         btn.wait_for(state="visible", timeout=15000)
         btn.click()
-
         self.page.wait_for_selector("iframe[name^='__privateStripeFrame']", timeout=30000)
-        print("✅ Переход к оплате завершён, Stripe iframe появился")
         return self
 
 

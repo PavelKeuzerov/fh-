@@ -22,7 +22,6 @@ class Q1_goals(BasePage):
     def choose(self, locator: str):
         self.open_q1()
         self.safe_click(locator)
-        print(f"✅ Выбран вариант: {locator}")
 
 
 
