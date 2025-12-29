@@ -40,7 +40,7 @@ from WEB.funnels.mf_staging.q21_bariatric_surgery import Q21_BariatricSurgery
 from WEB.funnels.mf_staging.q22_weight_change import Q22_WeightChange
 from WEB.funnels.mf_staging.q37_account import Q37_Account
 from WEB.funnels.mf_staging.q38_add_to_my_plan import Q38_AddToMyPlan
-from WEB.funnels.mf_staging.q39_results_med_choice import Q39_ResultsMedChoice
+from WEB.funnels.mf_staging.q39_results_med_choice_tirz_OL import Q39_ResultsMedChoiceTirzOL
 from WEB.funnels.mf_staging.q40_results_plan_choice_inj import Q40_ResultsPlanChoiceInj
 from WEB.funnels.mf_staging.landing_page import LandingPage
 
@@ -54,6 +54,7 @@ def test_completed_quiz(page, generate_user_data):
     Q1_goals(page).choose(Q1_goals.CHOICE_MAINTAIN_BODY)
     Common.click_next(page)
     Q2_difficult(page).choice_hunger_cravings()
+    Common.click_next(page)
     Common.click_next(page)
     Q3_gender(page).choose_sex(Q3_gender.CHOICE_MALE)
     Q4_dob(page).enter_dob()
@@ -73,7 +74,9 @@ def test_completed_quiz(page, generate_user_data):
     Q12_nausea(page).select_nausea_impact(Q12_nausea.NO)
     Q13_improve(page).select_improvements(Q13_improve.SLEEP)
     Common.click_next(page)
-    Q14_med_choice(page).select_medication(Q14_med_choice.OZEM_INJ)
+    # Q14_med_choice(page).select_medication(Q14_med_choice.OZEM_INJ)
+    med_page = Q14_med_choice(page)
+    med_page.select_medication(Q14_med_choice.OZEM_INJ)
     Q14_1_federal_check(page).select_option_no()
     Common.click_next(page)
     Q15_comorbidity(page).select_comorbidity([Q15_comorbidity.NONE])
@@ -114,5 +117,5 @@ def test_completed_quiz(page, generate_user_data):
     ).pay_now()
     Q37_Account(page).enter_password_and_submit()
 
-    print(f"🔹 Email: {email} - 💊 MEDS: Ozempik - SMD")
+    print(f"🔹 Email: {email} - 💊 MEDS: {med_page.selected_med}")
 

@@ -13,6 +13,7 @@ class Q40_ResultsPlanChoiceInj(BasePage):
 
     def __init__(self, page: Page):
         super().__init__(page)
+        self.selected_plan: str | None = None  # 🔹 сохраняем выбранный план
 
     def select_plan(self, plan_name: str):
         ui_plan = self.PLAN_UI_MAP.get(plan_name, plan_name)
@@ -24,6 +25,9 @@ class Q40_ResultsPlanChoiceInj(BasePage):
         card.scroll_into_view_if_needed()
         card.click()
         card.wait_for(state="attached")
+
+        # 🔹 сохраняем выбранный план
+        self.selected_plan = plan_name
         return self
 
     def continue_to_checkout(self):
@@ -32,3 +36,4 @@ class Q40_ResultsPlanChoiceInj(BasePage):
         button.scroll_into_view_if_needed()
         button.click()
         return self
+

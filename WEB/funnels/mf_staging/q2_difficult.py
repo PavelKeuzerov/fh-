@@ -14,4 +14,3 @@ class Q2_difficult(BasePage):
 
     def choice_hunger_cravings(self):
         self.safe_click(self.CHOICE_HUNGER_CRAVINGS)
-        Common.click_next(self.page)

@@ -39,11 +39,11 @@ from WEB.funnels.mf_staging.q21_bariatric_surgery import Q21_BariatricSurgery
 from WEB.funnels.mf_staging.q22_weight_change import Q22_WeightChange
 from WEB.funnels.mf_staging.q37_account import Q37_Account
 from WEB.funnels.mf_staging.q38_add_to_my_plan import Q38_AddToMyPlan
-from WEB.funnels.mf_staging.q39_results_med_choice import Q39_ResultsMedChoice
+from WEB.funnels.mf_staging.q39_results_med_choice_tirz_OL import Q39_ResultsMedChoiceTirzOL
 from WEB.funnels.mf_staging.q40_results_plan_choice_inj import Q40_ResultsPlanChoiceInj
 from WEB.funnels.mf_staging.landing_page import LandingPage
 
-def test_completed_quiz(page, generate_user_data):
+def test_completed_quiz(page, generate_user_data, results_plan_pill):
     full_name = generate_user_data["full_name"]
     email = generate_user_data["email"]
     phone = "+12015550123"
@@ -53,6 +53,7 @@ def test_completed_quiz(page, generate_user_data):
     Q1_goals(page).choose(Q1_goals.CHOICE_MAINTAIN_BODY)
     Common.click_next(page)
     Q2_difficult(page).choice_hunger_cravings()
+    Common.click_next(page)
     Common.click_next(page)
     Q3_gender(page).choose_sex(Q3_gender.CHOICE_MALE)
     Q4_dob(page).enter_dob()
@@ -72,7 +73,8 @@ def test_completed_quiz(page, generate_user_data):
     Q12_nausea(page).select_nausea_impact(Q12_nausea.NO)
     Q13_improve(page).select_improvements(Q13_improve.SLEEP)
     Common.click_next(page)
-    Q14_med_choice(page).select_medication(Q14_med_choice.GLP1_INJECTION)
+    med_page = Q14_med_choice(page)
+    med_page.select_medication(Q14_med_choice.GLP1_INJECTION)
     Common.click_next(page)
     Q15_comorbidity(page).select_comorbidity([Q15_comorbidity.NONE])
     Q16_type2_diabetes(page).select_option(Q16_type2_diabetes.NO)
@@ -100,7 +102,8 @@ def test_completed_quiz(page, generate_user_data):
         email=email,
         phone=phone
     ).submit().wait_for_results_page()
-    Q40_ResultsPlanChoiceInj(page).select_plan("6 Month Program").continue_to_checkout()
+    plan_page = Q40_ResultsPlanChoiceInj(page)
+    plan_page.select_plan("6 Month Program").continue_to_checkout()
     Q35_ShippingAddress(page)\
         .fill_address("1 First American Way")\
         .fill_optional_fields(city="Santa Ana", state="CA", postal="92707")\
@@ -113,7 +116,7 @@ def test_completed_quiz(page, generate_user_data):
     Q38_AddToMyPlan(page).wait_for_page().click_my_plan()
     Q37_Account(page).enter_password_and_submit()
 
-    print(f"🔹 Ваш email: {email}")
+    print(f"🔹 Email: {email} - 💊 MEDS: {med_page.selected_med} - Plan: {plan_page.selected_plan}")
 
 
 

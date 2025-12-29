@@ -5,7 +5,7 @@ from WEB.funnels.locators import Common
 from WEB.funnels.mf_staging.q1_goals import Q1_goals
 from WEB.funnels.mf_staging.q2_difficult import Q2_difficult
 from WEB.funnels.mf_staging.q38_add_to_my_plan import Q38_AddToMyPlan
-from WEB.funnels.mf_staging.q39_results_med_choice import Q39_ResultsMedChoice
+from WEB.funnels.mf_staging.q39_results_med_choice_tirz_OL import Q39_ResultsMedChoiceTirzOL
 from WEB.funnels.mf_staging.q3_gender import Q3_gender
 from WEB.funnels.mf_staging.q40_results_plan_choice_inj import Q40_ResultsPlanChoiceInj
 from WEB.funnels.mf_staging.q4_dob import Q4_dob
