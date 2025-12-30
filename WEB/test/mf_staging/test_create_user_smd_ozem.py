@@ -74,7 +74,6 @@ def test_completed_quiz(page, generate_user_data):
     Q12_nausea(page).select_nausea_impact(Q12_nausea.NO)
     Q13_improve(page).select_improvements(Q13_improve.SLEEP)
     Common.click_next(page)
-    # Q14_med_choice(page).select_medication(Q14_med_choice.OZEM_INJ)
     med_page = Q14_med_choice(page)
     med_page.select_medication(Q14_med_choice.OZEM_INJ)
     Q14_1_federal_check(page).select_option_no()

@@ -117,4 +117,4 @@ def test_completed_quiz(page, generate_user_data, results_plan_pill):
     Q38_AddToMyPlan(page).wait_for_page().click_my_plan()
     Q37_Account(page).enter_password_and_submit()
 
-    print(f"🔹 Email: {email} - 💊 MEDS: {med_page.selected_med} - Plan: {plan_page.selected_plan}")
+    print(f"🔹 Email: {email} - 💊 MEDS: {med_page.selected_med} - ✅ Plan: {plan_page.selected_plan}")
