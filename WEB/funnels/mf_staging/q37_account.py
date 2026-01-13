@@ -16,15 +16,25 @@ class Q37_Account(BasePage):
 
         for ch in password:
             password_input.type(ch, delay=50)
-            self.page.wait_for_timeout(50)
 
+        self.page.wait_for_timeout(50)
         password_input.evaluate("el => el.blur()")
         self.page.wait_for_timeout(200)
+
         submit_selector = "button[data-testid='FHButton']"
         submit_button = self.page.locator(submit_selector)
         submit_button.wait_for(state="visible", timeout=30000)
         submit_button.scroll_into_view_if_needed()
+
+        try:
+            with self.page.expect_navigation(timeout=45000):
+                submit_button.click()
+        except Exception as e:
+            raise RuntimeError(f"Не удалось отправить форму аккаунта: {e}")
+
         return self
+
+
 
 
 

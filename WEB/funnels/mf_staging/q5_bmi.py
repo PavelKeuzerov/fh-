@@ -1,22 +1,5 @@
 from WEB.funnels.base_page import BasePage
 
-
-# class Q5_bmi(BasePage):
-#     FEET_INPUT = "#feet"
-#     INCHES_INPUT = "#inches"
-#     WEIGHT_INPUT = "#weight"
-#
-#     def enter_bmi(self, feet="5", inches="5", weight="222"):
-#
-#         self.page.wait_for_selector(self.FEET_INPUT, state="visible", timeout=15000)
-#         self.page.fill(self.FEET_INPUT, feet)
-#
-#         self.page.wait_for_selector(self.INCHES_INPUT, state="visible", timeout=15000)
-#         self.page.fill(self.INCHES_INPUT, inches)
-#
-#         self.page.wait_for_selector(self.WEIGHT_INPUT, state="visible", timeout=15000)
-#         self.page.fill(self.WEIGHT_INPUT, weight)
-
 class Q5_bmi(BasePage):
     FEET_INPUT = "#feet"
     INCHES_INPUT = "#inches"

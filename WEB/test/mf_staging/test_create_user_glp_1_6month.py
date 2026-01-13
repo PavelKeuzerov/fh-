@@ -56,7 +56,7 @@ def test_completed_quiz(page, generate_user_data, results_plan_pill):
     Common.click_next(page)
     Common.click_next(page)
     Q3_gender(page).choose_sex(Q3_gender.CHOICE_MALE)
-    Q4_dob(page).enter_dob()
+    Q4_dob(page).enter_dob("11-11-1987")
     Common.click_next(page)
     Q5_bmi(page).enter_bmi(feet="5", inches="5", weight="222")
     Common.click_next(page)
