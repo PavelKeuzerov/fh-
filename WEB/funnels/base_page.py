@@ -20,6 +20,16 @@ class BasePage:
             raise AssertionError(
             )
 
+    def click_next(self, timeout=15000):
+        next_btn = self.page.locator(
+            'button[data-testid="FHButton"]:has-text("Next")'
+        )
+        next_btn.wait_for(state="visible", timeout=timeout)
+        next_btn.scroll_into_view_if_needed()
+        next_btn.click(force=True)
+
+        next_btn.wait_for(state="detached", timeout=timeout)
+
     def safe_click(self, selector: str):
         try:
             self.page.wait_for_selector(selector, state="visible", timeout=2000)

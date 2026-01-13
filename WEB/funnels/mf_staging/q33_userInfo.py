@@ -21,6 +21,7 @@ class Q33_UserInfo(BasePage):
         phone_input.evaluate("el => el.value = ''")
         for char in phone:
             phone_input.press(char)
+            self.page.wait_for_timeout(50)
 
         return self
 
@@ -37,4 +38,7 @@ class Q33_UserInfo(BasePage):
     def wait_for_results_page(self, timeout=60000):
         self.page.wait_for_url("**/results/**", timeout=timeout)
         return self
+
+
+
 

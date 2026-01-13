@@ -59,7 +59,7 @@ def test_completed_quiz(page, generate_user_data):
     Q3_gender(page).choose_sex(Q3_gender.CHOICE_MALE)
     Q4_dob(page).enter_dob()
     Common.click_next(page)
-    Q5_bmi(page).enter_bmi()
+    Q5_bmi(page).enter_bmi(feet="5", inches="5", weight="222")
     Common.click_next(page)
     Q6_goal_weight(page).enter_goal_weight()
     Common.click_next(page)
@@ -115,6 +115,5 @@ def test_completed_quiz(page, generate_user_data):
         cvc="123"
     ).pay_now()
     Q37_Account(page).enter_password_and_submit()
-
     print(f"🔹 Email: {email} - 💊 MEDS: {med_page.selected_med}")
 

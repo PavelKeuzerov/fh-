@@ -59,7 +59,7 @@ def test_completed_quiz(page, generate_user_data, results_plan_pill):
     Q3_gender(page).choose_sex(Q3_gender.CHOICE_MALE)
     Q4_dob(page).enter_dob()
     Common.click_next(page)
-    Q5_bmi(page).enter_bmi()
+    Q5_bmi(page).enter_bmi(feet="5", inches="5", weight="222")
     Common.click_next(page)
     Q6_goal_weight(page).enter_goal_weight()
     Common.click_next(page)
@@ -75,7 +75,7 @@ def test_completed_quiz(page, generate_user_data, results_plan_pill):
     Q13_improve(page).select_improvements(Q13_improve.SLEEP)
     Common.click_next(page)
     med_page = Q14_med_choice(page)
-    med_page.select_medication(Q14_med_choice.GLP1_PILL)
+    med_page.select_medication(Q14_med_choice.GLP1_GIP_PILL)
     Common.click_next(page)
     Q15_comorbidity(page).select_comorbidity([Q15_comorbidity.NONE])
     Q16_type2_diabetes(page).select_option(Q16_type2_diabetes.NO)
@@ -104,7 +104,7 @@ def test_completed_quiz(page, generate_user_data, results_plan_pill):
         phone=phone
     ).submit().wait_for_results_page()
     plan_page = Q40_ResultsPlanChoicePill(page)
-    plan_page.select_plan("3 Month Program").continue_to_checkout()
+    plan_page.select_plan("Monthly").continue_to_checkout()
     Q35_ShippingAddress(page)\
         .fill_address("1 First American Way")\
         .fill_optional_fields(city="Santa Ana", state="CA", postal="92707")\
@@ -114,7 +114,7 @@ def test_completed_quiz(page, generate_user_data, results_plan_pill):
         expiry="12/34",
         cvc="123"
     ).pay_now()
-    Q38_AddToMyPlan(page).wait_for_page().click_my_plan()
+    Q38_AddToMyPlan(page).wait_for_page().select_plan("Skip and Finish Account").continue_original_order().wait_for_next_page()
     Q37_Account(page).enter_password_and_submit()
 
     print(f"🔹 Email: {email} - 💊 MEDS: {med_page.selected_med} - ✅ Plan: {plan_page.selected_plan}")

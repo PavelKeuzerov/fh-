@@ -58,7 +58,7 @@ def test_completed_quiz(page, generate_user_data, results_plan_pill):
     Q3_gender(page).choose_sex(Q3_gender.CHOICE_MALE)
     Q4_dob(page).enter_dob()
     Common.click_next(page)
-    Q5_bmi(page).enter_bmi()
+    Q5_bmi(page).enter_bmi(feet="5", inches="5", weight="222")
     Common.click_next(page)
     Q6_goal_weight(page).enter_goal_weight()
     Common.click_next(page)
@@ -101,7 +101,7 @@ def test_completed_quiz(page, generate_user_data, results_plan_pill):
         expiry="12/34",
         cvc="123"
     ).pay_now()
-    Q38_AddToMyPlan(page).wait_for_page().click_my_plan()
+    Q38_AddToMyPlan(page).wait_for_page().select_plan("Skip and Finish Account").continue_original_order().wait_for_next_page()
     Q37_Account(page).enter_password_and_submit()
 
     print(f"🔹 Email: {email} - 💊 MEDS: {med_page.selected_med} INJ OL - ✅ Plan: {plan_page.selected_plan}")

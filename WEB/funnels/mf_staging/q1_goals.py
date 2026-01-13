@@ -16,8 +16,8 @@ class Q1_goals(BasePage):
     def open_q1(self):
         # self.page.goto(self.URL)
         self.safe_wait_for_selector(self.CHOICE_ALL_OF_THE_ABOVE, timeout=10000)
-        current_url = self.page.url
-        print(f"✅ Пользователь на  энтрипоинте: {current_url}")
+        # current_url = self.page.url
+        # print(f"✅ Пользователь на  энтрипоинте: {current_url}")
 
     def choose(self, locator: str):
         self.open_q1()
