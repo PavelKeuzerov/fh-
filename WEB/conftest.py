@@ -2,7 +2,7 @@
 import pytest
 from playwright.sync_api import sync_playwright
 
-from WEB.funnels.mf_staging.q40_ResultsPlanChoicePill import Q40_ResultsPlanChoicePill
+from WEB.funnels.mf_staging.q40_resultsPlanChoicePill import Q40_ResultsPlanChoicePill
 from WEB.funnels.mf_staging.q14_med_choice import Q14_med_choice
 from WEB.funnels.mf_staging.q39_results_med_choice_tirz_OL import Q39_ResultsMedChoiceTirzOL
 from WEB.funnels.mf_staging.q40_results_plan_choice_inj import Q40_ResultsPlanChoiceInj

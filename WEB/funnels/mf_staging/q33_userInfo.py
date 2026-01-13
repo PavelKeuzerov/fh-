@@ -1,3 +1,4 @@
+import time
 from WEB.funnels.base_page import BasePage
 
 class Q33_UserInfo(BasePage):
@@ -12,16 +13,26 @@ class Q33_UserInfo(BasePage):
         return self
 
     def fill_user_info(self, full_name: str, email: str, phone: str):
-
         self.page.locator(self.FULL_NAME_INPUT).fill(full_name)
         self.page.locator(self.EMAIL_INPUT).fill(email)
 
+        # digits = ''.join(filter(str.isdigit, phone))
+        digits = ''.join([ch for ch in phone if ch.isdigit()])
+        if digits.startswith("1"):
+            digits = digits[1:]
+
         phone_input = self.page.locator(self.PHONE_INPUT)
+        phone_input.wait_for(state="visible", timeout=10000)
         phone_input.click()
-        phone_input.evaluate("el => el.value = ''")
-        for char in phone:
-            phone_input.press(char)
-            self.page.wait_for_timeout(50)
+
+        for digit in digits:
+            phone_input.press(digit)
+            self.page.wait_for_timeout(100)
+        #
+        # # Скриншот после ввода
+        # screenshot_path = f"screenshots/phone_input_{int(time.time())}.png"
+        # self.page.screenshot(path=screenshot_path)
+        # print(f"📸 Скриншот телефона сохранён: {screenshot_path}")
 
         return self
 
@@ -38,7 +49,5 @@ class Q33_UserInfo(BasePage):
     def wait_for_results_page(self, timeout=60000):
         self.page.wait_for_url("**/results/**", timeout=timeout)
         return self
-
-
 
 

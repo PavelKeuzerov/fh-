@@ -1,6 +1,6 @@
 from WEB.funnels.locators import Common
 from WEB.funnels.mf_staging.landing_tirz_inj_OL import LandingTirzInjOl
-from WEB.funnels.mf_staging.q40_ResultsPlanChoicePill import Q40_ResultsPlanChoicePill
+from WEB.funnels.mf_staging.q40_resultsPlanChoicePill import Q40_ResultsPlanChoicePill
 from WEB.funnels.mf_staging.q28_hear_about_us import Q28_HearAboutUs
 from WEB.funnels.mf_staging.interstitial_reasons_page import InterstitialReasonsPage
 from WEB.funnels.mf_staging.q1_goals import Q1_goals
@@ -20,6 +20,7 @@ from WEB.funnels.mf_staging.q35_shipping_address import Q35_ShippingAddress
 from WEB.funnels.mf_staging.q36_payment import Q36_Payment
 from WEB.funnels.mf_staging.q3_gender import Q3_gender
 from WEB.funnels.mf_staging.q40_results_plan_choice_inj import Q40_ResultsPlanChoiceInj
+from WEB.funnels.mf_staging.q41_appointment import Q41_Appointment
 from WEB.funnels.mf_staging.q4_dob import Q4_dob
 from WEB.funnels.mf_staging.q5_bmi import Q5_bmi
 from WEB.funnels.mf_staging.q6_goal_weight import Q6_goal_weight
@@ -103,5 +104,8 @@ def test_completed_quiz(page, generate_user_data, results_plan_pill):
     ).pay_now()
     Q38_AddToMyPlan(page).wait_for_page().select_plan("Skip and Finish Account").continue_original_order().wait_for_next_page()
     Q37_Account(page).enter_password_and_submit()
-
     print(f"🔹 Email: {email} - 💊 MEDS: {med_page.selected_med} INJ OL - ✅ Plan: {plan_page.selected_plan}")
+    appointment_page = Q41_Appointment(page)
+    appointment_page.reserve_first_available_time()
+    print(f"- 🕒 Appointment: {appointment_page.selected_appointment_time}")
+
