@@ -26,7 +26,6 @@ class Q40_ResultsPlanChoiceInj(BasePage):
         card.click()
         card.wait_for(state="attached")
 
-        # 🔹 сохраняем выбранный план
         self.selected_plan = plan_name
         return self
 
