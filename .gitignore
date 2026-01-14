@@ -30,3 +30,11 @@ allure-report/
 
 .daily_user_counter.json
 /WEB/test/mf_staging/.daily_user_counter.json
+
+# Python venv
+venv/
+
+# Playwright browsers
+playwright_browsers/
+venv/
+playwright_browsers/
