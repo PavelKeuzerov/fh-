@@ -44,6 +44,7 @@ from WEB.funnels.mf_staging.q39_results_med_choice_tirz_OL import Q39_ResultsMed
 from WEB.funnels.mf_staging.q40_results_plan_choice_inj import Q40_ResultsPlanChoiceInj
 from WEB.funnels.mf_staging.landing_page import LandingPage
 
+
 def test_completed_quiz(page, generate_user_data):
     full_name = generate_user_data["full_name"]
     email = generate_user_data["email"]

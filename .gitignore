@@ -36,5 +36,4 @@ venv/
 
 # Playwright browsers
 playwright_browsers/
-venv/
-playwright_browsers/
+
