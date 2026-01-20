@@ -1,37 +1,22 @@
 from WEB.funnels.locators import Common
 from WEB.funnels.mf_staging.landing_tirz_inj_OL import LandingTirzInjOl
-from WEB.funnels.mf_staging.q40_resultsPlanChoicePill import Q40_ResultsPlanChoicePill
-from WEB.funnels.mf_staging.q28_hear_about_us import Q28_HearAboutUs
-from WEB.funnels.mf_staging.interstitial_reasons_page import InterstitialReasonsPage
 from WEB.funnels.mf_staging.q1_goals import Q1_goals
 from WEB.funnels.mf_staging.q23_blood_pressure import Q23_BloodPressure
 from WEB.funnels.mf_staging.q24_heart_rate import Q24_HeartRate
 from WEB.funnels.mf_staging.q25_men2 import Q25_Men2
 from WEB.funnels.mf_staging.q26_current_medications import Q26_CurrentMedications
 from WEB.funnels.mf_staging.q27_medication_allergies import Q27_MedicationAllergies
-from WEB.funnels.mf_staging.q29_most_excited import Q29_MostExcited
-from WEB.funnels.mf_staging.q2_difficult import Q2_difficult
-from WEB.funnels.mf_staging.q30_pace import Q30_Pace
-from WEB.funnels.mf_staging.q31_pace_confirmation import Q31_PaceConfirmation
 from WEB.funnels.mf_staging.q32_progress import Q32_Progress
 from WEB.funnels.mf_staging.q33_userInfo import Q33_UserInfo
-from WEB.funnels.mf_staging.q34_order_now import Q34_OrderNow
 from WEB.funnels.mf_staging.q35_shipping_address import Q35_ShippingAddress
 from WEB.funnels.mf_staging.q36_payment import Q36_Payment
 from WEB.funnels.mf_staging.q3_gender import Q3_gender
-from WEB.funnels.mf_staging.q40_results_plan_choice_inj import Q40_ResultsPlanChoiceInj
 from WEB.funnels.mf_staging.q41_appointment import Q41_Appointment
 from WEB.funnels.mf_staging.q4_dob import Q4_dob
 from WEB.funnels.mf_staging.q5_bmi import Q5_bmi
 from WEB.funnels.mf_staging.q6_goal_weight import Q6_goal_weight
 from WEB.funnels.mf_staging.q7_state import Q7_state
 from WEB.funnels.mf_staging.q8_conditions import Q8_conditions
-from WEB.funnels.mf_staging.q9_needles import Q9_needles
-from WEB.funnels.mf_staging.q10_muscle_goal import Q10_muscle_goal
-from WEB.funnels.mf_staging.q11_side_effects import Q11_side_effects
-from WEB.funnels.mf_staging.q12_nausea import Q12_nausea
-from WEB.funnels.mf_staging.q13_improve import Q13_improve
-from WEB.funnels.mf_staging.q14_med_choice import Q14_med_choice
 from WEB.funnels.mf_staging.q15_comorbidity import Q15_comorbidity
 from WEB.funnels.mf_staging.q16_type2_diabetes import Q16_type2_diabetes
 from WEB.funnels.mf_staging.q17_health_condition import Q17_HealthConditions
@@ -44,9 +29,10 @@ from WEB.funnels.mf_staging.q37_account import Q37_Account
 from WEB.funnels.mf_staging.q38_add_to_my_plan import Q38_AddToMyPlan
 from WEB.funnels.mf_staging.q39_results_med_choice_tirz_OL import Q39_ResultsMedChoiceTirzOL
 from WEB.funnels.mf_staging.q40_results_plan_choice_inj import Q40_ResultsPlanChoiceInj
-from WEB.funnels.mf_staging.landing_page import LandingPage
+from utils.test_context import set_test_data
 
-def test_completed_quiz(page, generate_user_data, results_plan_pill):
+
+def test_completed_quiz(page, request, generate_user_data, results_plan_pill):
     full_name = generate_user_data["full_name"]
     email = generate_user_data["email"]
     phone = "+12015550123"
@@ -104,8 +90,13 @@ def test_completed_quiz(page, generate_user_data, results_plan_pill):
     ).pay_now()
     Q38_AddToMyPlan(page).wait_for_page().select_plan("Skip and Finish Account").continue_original_order().wait_for_next_page()
     Q37_Account(page).enter_password_and_submit()
-    print(f"🔹 Email: {email} - 💊 MEDS: {med_page.selected_med} INJ OL - ✅ Plan: {plan_page.selected_plan}")
     appointment_page = Q41_Appointment(page)
     appointment_page.reserve_first_available_time()
-    print(f"- 🕒 Appointment: {appointment_page.selected_appointment_time}")
+    set_test_data(
+        request,
+        email=email,
+        meds=med_page.selected_med,
+        plan=plan_page.selected_plan,
+        appointment_time=appointment_page.selected_appointment_time,
+    )
 

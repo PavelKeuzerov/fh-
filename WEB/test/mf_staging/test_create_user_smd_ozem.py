@@ -1,7 +1,6 @@
 from WEB.funnels.locators import Common
 from WEB.funnels.mf_staging.q14_1_federal_check import Q14_1_federal_check
 from WEB.funnels.mf_staging.q28_hear_about_us import Q28_HearAboutUs
-from WEB.funnels.mf_staging.interstitial_reasons_page import InterstitialReasonsPage
 from WEB.funnels.mf_staging.q1_goals import Q1_goals
 from WEB.funnels.mf_staging.q23_blood_pressure import Q23_BloodPressure
 from WEB.funnels.mf_staging.q24_heart_rate import Q24_HeartRate
@@ -18,7 +17,6 @@ from WEB.funnels.mf_staging.q34_order_now import Q34_OrderNow
 from WEB.funnels.mf_staging.q35_shipping_address import Q35_ShippingAddress
 from WEB.funnels.mf_staging.q36_payment import Q36_Payment
 from WEB.funnels.mf_staging.q3_gender import Q3_gender
-from WEB.funnels.mf_staging.q40_results_plan_choice_inj import Q40_ResultsPlanChoiceInj
 from WEB.funnels.mf_staging.q4_dob import Q4_dob
 from WEB.funnels.mf_staging.q5_bmi import Q5_bmi
 from WEB.funnels.mf_staging.q6_goal_weight import Q6_goal_weight
@@ -39,13 +37,10 @@ from WEB.funnels.mf_staging.q20_depression import Q20_Depression
 from WEB.funnels.mf_staging.q21_bariatric_surgery import Q21_BariatricSurgery
 from WEB.funnels.mf_staging.q22_weight_change import Q22_WeightChange
 from WEB.funnels.mf_staging.q37_account import Q37_Account
-from WEB.funnels.mf_staging.q38_add_to_my_plan import Q38_AddToMyPlan
-from WEB.funnels.mf_staging.q39_results_med_choice_tirz_OL import Q39_ResultsMedChoiceTirzOL
-from WEB.funnels.mf_staging.q40_results_plan_choice_inj import Q40_ResultsPlanChoiceInj
 from WEB.funnels.mf_staging.landing_page import LandingPage
+from utils.test_context import set_test_data
 
-
-def test_completed_quiz(page, generate_user_data):
+def test_completed_quiz(page, request, generate_user_data):
     full_name = generate_user_data["full_name"]
     email = generate_user_data["email"]
     phone = "+12015550123"
@@ -116,5 +111,9 @@ def test_completed_quiz(page, generate_user_data):
         cvc="123"
     ).pay_now()
     Q37_Account(page).enter_password_and_submit()
-    print(f"🔹 Email: {email} - 💊 MEDS: {med_page.selected_med}")
+    set_test_data(
+        request,
+        email=email,
+        meds=med_page.selected_med,
+    )
 

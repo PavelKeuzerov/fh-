@@ -1,7 +1,6 @@
 from WEB.funnels.locators import Common
 from WEB.funnels.mf_staging.q40_resultsPlanChoicePill import Q40_ResultsPlanChoicePill
 from WEB.funnels.mf_staging.q28_hear_about_us import Q28_HearAboutUs
-from WEB.funnels.mf_staging.interstitial_reasons_page import InterstitialReasonsPage
 from WEB.funnels.mf_staging.q1_goals import Q1_goals
 from WEB.funnels.mf_staging.q23_blood_pressure import Q23_BloodPressure
 from WEB.funnels.mf_staging.q24_heart_rate import Q24_HeartRate
@@ -14,11 +13,9 @@ from WEB.funnels.mf_staging.q30_pace import Q30_Pace
 from WEB.funnels.mf_staging.q31_pace_confirmation import Q31_PaceConfirmation
 from WEB.funnels.mf_staging.q32_progress import Q32_Progress
 from WEB.funnels.mf_staging.q33_userInfo import Q33_UserInfo
-from WEB.funnels.mf_staging.q34_order_now import Q34_OrderNow
 from WEB.funnels.mf_staging.q35_shipping_address import Q35_ShippingAddress
 from WEB.funnels.mf_staging.q36_payment import Q36_Payment
 from WEB.funnels.mf_staging.q3_gender import Q3_gender
-from WEB.funnels.mf_staging.q40_results_plan_choice_inj import Q40_ResultsPlanChoiceInj
 from WEB.funnels.mf_staging.q41_appointment import Q41_Appointment
 from WEB.funnels.mf_staging.q4_dob import Q4_dob
 from WEB.funnels.mf_staging.q5_bmi import Q5_bmi
@@ -41,11 +38,11 @@ from WEB.funnels.mf_staging.q21_bariatric_surgery import Q21_BariatricSurgery
 from WEB.funnels.mf_staging.q22_weight_change import Q22_WeightChange
 from WEB.funnels.mf_staging.q37_account import Q37_Account
 from WEB.funnels.mf_staging.q38_add_to_my_plan import Q38_AddToMyPlan
-from WEB.funnels.mf_staging.q39_results_med_choice_tirz_OL import Q39_ResultsMedChoiceTirzOL
-from WEB.funnels.mf_staging.q40_results_plan_choice_inj import Q40_ResultsPlanChoiceInj
 from WEB.funnels.mf_staging.landing_page import LandingPage
+from utils.test_context import set_test_data
 
-def test_completed_quiz(page, generate_user_data, results_plan_pill):
+
+def test_completed_quiz(page, request, generate_user_data, results_plan_pill):
     full_name = generate_user_data["full_name"]
     email = generate_user_data["email"]
     phone = "+12015550123"
@@ -57,7 +54,7 @@ def test_completed_quiz(page, generate_user_data, results_plan_pill):
     Common.click_next(page)
     Common.click_next(page)
     Q3_gender(page).choose_sex(Q3_gender.CHOICE_MALE)
-    Q4_dob(page).enter_dob("11-11-1987")
+    Q4_dob(page).enter_dob("12-12-2000")
     Common.click_next(page)
     Q5_bmi(page).enter_bmi(feet="5", inches="5", weight="222")
     Common.click_next(page)
@@ -116,7 +113,13 @@ def test_completed_quiz(page, generate_user_data, results_plan_pill):
     ).pay_now()
     Q38_AddToMyPlan(page).wait_for_page().select_plan("Skip and Finish Account").continue_original_order().wait_for_next_page()
     Q37_Account(page).enter_password_and_submit()
-    print(f"🔹 Email: {email} - 💊 MEDS: {med_page.selected_med} - ✅ Plan: {plan_page.selected_plan}")
     appointment_page = Q41_Appointment(page)
     appointment_page.reserve_first_available_time()
-    print(f"- 🕒 Appointment: {appointment_page.selected_appointment_time}")
+    set_test_data(
+        request,
+        email=email,
+        meds=med_page.selected_med,
+        plan=plan_page.selected_plan,
+        appointment_time=appointment_page.selected_appointment_time,
+    )
+

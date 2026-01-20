@@ -24,7 +24,6 @@ class Q39_ResultsMedChoiceTirzOL(BasePage):
         next_btn.scroll_into_view_if_needed()
         next_btn.click(force=True)
 
-        # ✅ SPA-safe ожидание
         next_btn.wait_for(state="detached", timeout=timeout)
         return self
 
