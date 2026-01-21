@@ -29,7 +29,8 @@ allure-report/
 *.bin
 
 .daily_user_counter.json
-/WEB/test/mf_staging/.daily_user_counter.json
+/WEB/test/ol/.daily_user_counter.json
+/utils/.daily_user_counter.json
 
 # Python venv
 venv/

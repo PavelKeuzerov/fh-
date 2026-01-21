@@ -16,7 +16,6 @@ class Q33_UserInfo(BasePage):
         self.page.locator(self.FULL_NAME_INPUT).fill(full_name)
         self.page.locator(self.EMAIL_INPUT).fill(email)
 
-        # digits = ''.join(filter(str.isdigit, phone))
         digits = ''.join([ch for ch in phone if ch.isdigit()])
         if digits.startswith("1"):
             digits = digits[1:]

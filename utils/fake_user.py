@@ -27,23 +27,7 @@ MOVIE_LAST_NAMES = [
     "Anderson", "Smith", "Johns", "Rambo", "Balboa", "Jones", "McClane"
 ]
 
-COUNTER_FILE = Path(".daily_user_counter.json")
-
-# def generate_user():
-#     first_name = random.choice(MOVIE_FIRST_NAMES).capitalize()
-#     last_name = random.choice(MOVIE_LAST_NAMES).capitalize()
-#     full_name = f"{first_name} {last_name}"
-#
-#     date_part = datetime.now().strftime("%m%d")
-#     unique_id = uuid.uuid4().hex[:1]
-#     email = f"test{date_part}_{unique_id}@test.fh.co"
-#
-#     return {
-#         "full_name": full_name,
-#         "email": email
-#     }
-
-
+COUNTER_FILE = Path(__file__).resolve().parent / ".daily_user_counter.json"
 
 def _get_next_daily_counter():
     today_full = datetime.now().strftime("%Y%m%d")

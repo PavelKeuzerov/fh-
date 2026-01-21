@@ -58,7 +58,16 @@ class BasePage:
         raise TimeoutError(f"Не удалось выбрать вариант {selector} за {timeout}s")
 
     def wait_for_url_part(self, part: str, timeout: int = 10000):
-        try:
             self.page.wait_for_url(f"**/{part}", timeout=timeout)
-        except Exception as e:
-            print(f"❌ Ошибка при ожидании URL {part}: {e}")
+
+    def optional_click(self, selector: str, timeout: int = 5000) -> bool:
+        el = self.page.locator(selector).first
+        try:
+            el.wait_for(state="visible", timeout=timeout)
+            el.scroll_into_view_if_needed()
+            el.click()
+            return True
+        except:
+            return False
+
+

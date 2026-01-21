@@ -1,5 +1,4 @@
 from WEB.funnels.locators import Common
-from WEB.funnels.mf_staging.q40_resultsPlanChoicePill import Q40_ResultsPlanChoicePill
 from WEB.funnels.mf_staging.q28_hear_about_us import Q28_HearAboutUs
 from WEB.funnels.mf_staging.q1_goals import Q1_goals
 from WEB.funnels.mf_staging.q23_blood_pressure import Q23_BloodPressure
@@ -37,6 +36,8 @@ from WEB.funnels.mf_staging.q20_depression import Q20_Depression
 from WEB.funnels.mf_staging.q21_bariatric_surgery import Q21_BariatricSurgery
 from WEB.funnels.mf_staging.q22_weight_change import Q22_WeightChange
 from WEB.funnels.mf_staging.q37_account import Q37_Account
+from WEB.funnels.mf_staging.q38_add_to_my_plan import Q38_AddToMyPlan
+from WEB.funnels.mf_staging.q40_results_plan_choice_inj import Q40_ResultsPlanChoiceInj
 from WEB.funnels.mf_staging.landing_page import LandingPage
 from utils.test_context import set_test_data
 
@@ -58,7 +59,7 @@ def test_completed_quiz(page, request, generate_user_data, results_plan_pill):
     Common.click_next(page)
     Q5_bmi(page).enter_bmi(feet="5", inches="5", weight="222")
     Common.click_next(page)
-    Q6_goal_weight(page).enter_goal_weight()
+    Q6_goal_weight(page).enter_goal_weight(weight="180")
     Common.click_next(page)
     Common.click_next(page)
     Q7_state(page).choose_state()
@@ -72,7 +73,7 @@ def test_completed_quiz(page, request, generate_user_data, results_plan_pill):
     Q13_improve(page).select_improvements(Q13_improve.SLEEP)
     Common.click_next(page)
     med_page = Q14_med_choice(page)
-    med_page.select_medication(Q14_med_choice.GLP1_PILL)
+    med_page.select_medication(Q14_med_choice.GLP1_INJECTION)
     Common.click_next(page)
     Q15_comorbidity(page).select_comorbidity([Q15_comorbidity.NONE])
     Q16_type2_diabetes(page).select_option(Q16_type2_diabetes.NO)
@@ -100,17 +101,21 @@ def test_completed_quiz(page, request, generate_user_data, results_plan_pill):
         email=email,
         phone=phone
     ).submit().wait_for_results_page()
-    plan_page = Q40_ResultsPlanChoicePill(page)
-    plan_page.select_plan("3 Month Program").continue_to_checkout()
-    Q35_ShippingAddress(page)\
-        .fill_address("1 First American Way")\
-        .fill_optional_fields(city="Santa Ana", state="CA", postal="92707")\
+    plan_page = Q40_ResultsPlanChoiceInj(page)
+    plan_page.select_plan("6 Month Program").continue_to_checkout()
+    Q35_ShippingAddress(page) \
+        .fill_address("1 First American Way") \
+        .fill_optional_fields(city="Santa Ana", state="CA", postal="92707") \
         .submit_address()
     Q36_Payment(page).fill_card(
         card_number="4111111111111111",
         expiry="12/34",
         cvc="123"
     ).pay_now()
+    Q38_AddToMyPlan(page) \
+        .select_plan("Skip and Finish Account") \
+        .continue_original_order() \
+        .wait_for_next_page()
     Q37_Account(page).enter_password_and_submit()
     appointment_page = Q41_Appointment(page)
     appointment_page.reserve_first_available_time()
@@ -121,3 +126,14 @@ def test_completed_quiz(page, request, generate_user_data, results_plan_pill):
         plan=plan_page.selected_plan,
         appointment_time=appointment_page.selected_appointment_time,
     )
+
+
+
+
+
+
+
+
+
+
+

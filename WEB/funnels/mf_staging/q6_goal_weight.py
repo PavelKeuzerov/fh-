@@ -7,7 +7,7 @@ class Q6_goal_weight(BasePage):
     def __init__(self, page: Page):
         super().__init__(page)
 
-    def enter_goal_weight(self, weight: str = "180"):
+    def enter_goal_weight(self, weight: str):
         self.safe_wait_for_selector(self.GOAL_WEIGHT_INPUT)
         weight_elem = self.page.locator(self.GOAL_WEIGHT_INPUT)
 

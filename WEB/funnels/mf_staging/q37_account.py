@@ -10,7 +10,7 @@ class Q37_Account(BasePage):
         password_input = self.page.locator("input[type='password'][data-path='password']")
         password_input.wait_for(state="visible", timeout=30000)
 
-        password = "StagingQA!2026"
+        password = "111111"
         password_input.fill("")
         password_input.focus()
 

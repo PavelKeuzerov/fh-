@@ -58,7 +58,7 @@ def test_completed_quiz(page, request, generate_user_data, results_plan_pill):
     Common.click_next(page)
     Q5_bmi(page).enter_bmi(feet="5", inches="5", weight="222")
     Common.click_next(page)
-    Q6_goal_weight(page).enter_goal_weight()
+    Q6_goal_weight(page).enter_goal_weight(weight="180")
     Common.click_next(page)
     Common.click_next(page)
     Q7_state(page).choose_state()
