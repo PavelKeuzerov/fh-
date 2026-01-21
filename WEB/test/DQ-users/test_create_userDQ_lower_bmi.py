@@ -24,8 +24,7 @@ def test_completed_quiz_userDQ_lower_bmi(page, request, generate_user_data, resu
     full_name = generate_user_data["full_name"]
     email = generate_user_data["email"]
 
-    LandingPage(page).open_and_go_to_funnel()
-
+    LandingPage(page).open_and_go_to_funnel("ol_smd")
     Q1_goals(page).choose(Q1_goals.CHOICE_MAINTAIN_BODY)
     Common.click_next(page)
     Q2_difficult(page).choice_hunger_cravings()

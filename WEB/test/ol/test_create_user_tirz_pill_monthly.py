@@ -47,7 +47,7 @@ def test_completed_quiz(page, request, generate_user_data, results_plan_pill):
     email = generate_user_data["email"]
     phone = "+12015550123"
 
-    LandingPage(page).open_and_go_to_funnel()
+    LandingPage(page).open_and_go_to_funnel("ol_smd")
     Q1_goals(page).choose(Q1_goals.CHOICE_MAINTAIN_BODY)
     Common.click_next(page)
     Q2_difficult(page).choice_hunger_cravings()

@@ -1,5 +1,5 @@
 from WEB.funnels.locators import Common
-from WEB.funnels.mf_staging.landing_tirz_inj_OL import LandingTirzInjOl
+from WEB.funnels.mf_staging.landing_page import LandingPage
 from WEB.funnels.mf_staging.q1_goals import Q1_goals
 from WEB.funnels.mf_staging.q23_blood_pressure import Q23_BloodPressure
 from WEB.funnels.mf_staging.q24_heart_rate import Q24_HeartRate
@@ -37,8 +37,7 @@ def test_completed_quiz(page, request, generate_user_data, results_plan_pill):
     email = generate_user_data["email"]
     phone = "+12015550123"
 
-    LandingTirzInjOl(page).open_and_go_to_funnel()
-
+    LandingPage(page).open_and_go_to_funnel("ol_brand")
     Q1_goals(page).choose(Q1_goals.CHOICE_MAINTAIN_BODY)
     Common.click_next(page)
     Common.click_next(page)
