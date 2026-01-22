@@ -37,4 +37,5 @@ venv/
 
 # Playwright browsers
 playwright_browsers/
-
+.env
+.gitignore

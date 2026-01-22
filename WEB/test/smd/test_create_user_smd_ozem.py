@@ -113,6 +113,6 @@ def test_completed_quiz(page, request, generate_user_data):
     set_test_data(
         request,
         email=email,
-        meds=med_page.selected_med,
+        meds=getattr(med_page, "selected_med", None),
     )
 

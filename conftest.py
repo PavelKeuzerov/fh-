@@ -1,6 +1,17 @@
 import pytest
-from hooks.test_results import storage, TestResult
-from utils.test_context import get_test_results
+from utils.result_formatter import format_result_for_slack
+from utils.slack import send_slack_message
+from utils.test_context import get_test_results, storage
+from hooks.test_results import TestResult
+
+
+def has_any_data(result: TestResult) -> bool:
+    return any([
+        result.email,
+        result.meds,
+        result.plan,
+        result.appointment_time,
+    ])
 
 
 @pytest.hookimpl(hookwrapper=True)
@@ -11,18 +22,18 @@ def pytest_runtest_makereport(item, call):
     if report.when != "call":
         return
 
-    status = "PASSED" if report.passed else "FAILED"
+    if report.passed:
+        result = TestResult(
+            test_name=item.nodeid,
+            status="PASSED",
+            email=getattr(item, "email", None),
+            meds=getattr(item, "meds", None),
+            plan=getattr(item, "plan", None),
+            appointment_time=getattr(item, "appointment_time", None),
+        )
+        if has_any_data(result):
+            storage.add(result)
 
-    result = TestResult(
-        test_name=item.nodeid,
-        status=status,
-        email=getattr(item, "email", None),
-        meds=getattr(item, "meds", None),
-        plan=getattr(item, "plan", None),
-        appointment_time=getattr(item, "appointment_time", None),
-    )
-
-    storage.add(result)
 
 def pytest_sessionfinish(session, exitstatus):
     results = get_test_results()
@@ -31,14 +42,19 @@ def pytest_sessionfinish(session, exitstatus):
         return
 
     for r in results:
+        if not has_any_data(r):
+            continue
+
         print()
-        print(f"   📧 Email: {r.get('email')}")
-        print(f"   💊 MEDS: {r.get('meds')}")
+        print(f"   📧 Email: {r.email}")
+        print(f"   💊 MEDS: {r.meds}")
 
-        if r.get("plan"):
-            print(f"   ✅ Plan: {r.get('plan')}")
+        if r.plan:
+            print(f"   ✅ Plan: {r.plan}")
 
-        if r.get("appointment_time"):
-            print(f"   🕒 Appointment: {r.get('appointment_time')}")
+        if r.appointment_time:
+            print(f"   🕒 Appointment: {r.appointment_time}")
 
+        message = format_result_for_slack(r)
+        send_slack_message(message)
 

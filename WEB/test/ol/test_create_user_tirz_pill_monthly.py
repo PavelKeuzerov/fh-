@@ -118,8 +118,8 @@ def test_completed_quiz(page, request, generate_user_data, results_plan_pill):
     set_test_data(
         request,
         email=email,
-        meds=med_page.selected_med,
-        plan=plan_page.selected_plan,
-        appointment_time=appointment_page.selected_appointment_time,
+        meds=getattr(med_page, "selected_med", None),
+        plan=getattr(plan_page, "selected_plan", None),
+        appointment_time=getattr(appointment_page, "selected_appointment_time", None),
     )
 

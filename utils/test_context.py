@@ -1,13 +1,14 @@
-_test_results: list[dict] = []
+from utils.test_results import TestResult, storage
 
 
 def set_test_data(request, **data):
-    record = {
-        "test_name": request.node.name,
+    result = TestResult(
+        test_name=request.node.name,
+        status="PASSED",
         **data,
-    }
-    _test_results.append(record)
+    )
+    storage.add(result)
 
 
-def get_test_results() -> list[dict]:
-    return _test_results
+def get_test_results() -> list[TestResult]:
+    return storage.get_all()
