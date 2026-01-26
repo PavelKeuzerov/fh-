@@ -2,15 +2,11 @@
 import pytest
 from playwright.sync_api import sync_playwright
 
+import conftest
 from WEB.funnels.mf_staging.q40_resultsPlanChoicePill import Q40_ResultsPlanChoicePill
 from WEB.funnels.mf_staging.q14_med_choice import Q14_med_choice
-from WEB.funnels.mf_staging.q39_results_med_choice_tirz_OL import Q39_ResultsMedChoiceTirzOL
-from WEB.funnels.mf_staging.q40_results_plan_choice_inj import Q40_ResultsPlanChoiceInj
 from utils.fake_user import generate_user
 
-
-def pytest_addoption(parser):
-    parser.addoption("--headless", action="store_true", help="Run tests in headless mode")
 
 @pytest.fixture(scope="session")
 def playwright_instance():

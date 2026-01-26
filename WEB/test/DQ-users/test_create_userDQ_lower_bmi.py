@@ -1,3 +1,5 @@
+import pytest
+
 from WEB.funnels.DQ_users.q_apply_discount import Q_ApplyDiscount
 from WEB.funnels.DQ_users.q_breakfast import Q_Breakfast
 from WEB.funnels.DQ_users.q_busy import Q_Busy
@@ -19,7 +21,7 @@ from WEB.funnels.mf_staging.q5_bmi import Q5_bmi
 from WEB.funnels.mf_staging.q6_goal_weight import Q6_goal_weight
 from utils.test_context import set_test_data
 
-
+@pytest.mark.dq
 def test_completed_quiz_userDQ_lower_bmi(page, request, generate_user_data, results_plan_pill):
     full_name = generate_user_data["full_name"]
     email = generate_user_data["email"]
