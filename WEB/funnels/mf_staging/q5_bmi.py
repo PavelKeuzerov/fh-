@@ -31,7 +31,6 @@ class Q5_bmi(BasePage):
         )
 
     def enter_bmi(self, feet="5", inches="5", weight="222"):
-        # пауза на загрузку страницы
         self.page.wait_for_load_state("networkidle")
         self.page.wait_for_timeout(500)
 
@@ -41,8 +40,6 @@ class Q5_bmi(BasePage):
             (self.WEIGHT_INPUT, weight),
         ]:
             self._user_type_input(selector, value)
-
-            # пауза между полями
             self.page.wait_for_timeout(300)
 
         return self
