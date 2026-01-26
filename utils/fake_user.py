@@ -1,9 +1,7 @@
 import json
-
 from faker import Faker
 import random
 from datetime import datetime
-import uuid
 from pathlib import Path
 
 fake = Faker("en_US")

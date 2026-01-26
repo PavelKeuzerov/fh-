@@ -1,6 +1,6 @@
 import pytest
 from utils.result_formatter import format_result_for_slack
-from utils.slack import send_slack_message
+from hooks.slack import send_slack_message
 from utils.test_context import get_test_results, storage
 from hooks.test_results import TestResult
 
